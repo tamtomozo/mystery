@@ -4,7 +4,26 @@
 /* =========================================================
    捜査ボード（推理の検証）
    ========================================================= */
-const B={hyp:null,claim:null,ev:null,pick:false,round:0,msg:'',act:null,ret:'explore',slam:null};   // slam：判を押す演出をする推理のID
+const B={hyp:null,claim:null,ev:null,pick:false,round:0,msg:'',act:null,ret:'explore',slam:null,slots:{}};   // slam：判を押す演出をする推理のID。slots：空欄に選んでいる言葉（推理ID:主張の番号 → 言葉）
+
+/* 穴あきの主張（主張のデータの slot:{choices,answer}）
+   主張の文の {} が空欄。プレイヤーが候補から言葉を選び、その言葉ごと物証と突き合わせる。
+   言葉が答えと合っていれば裏付けになり、空欄に答えが入る。
+   推理の要約や再現シーンの {0} {1}… は、その番号の主張を裏付けるまで空欄のまま（slotWord が null を返す） */
+const slotKey=(h,i)=>h.id+':'+i;
+function slotWord(h,i){const st=S.hyps[h.id]; return st&&st.claims[i]==='ok'?h.claims[i].slot.answer:null;}
+const blankHtml=w=>w?`<span class="slot fill">${w}</span>`:`<span class="slot">${L.b.blank}</span>`;
+function fillSum(h){return h.summary.replace(/\{(\d+)\}/g,(_,i)=>{const w=slotWord(h,+i); return w?`<b class="slotw">${w}</b>`:blankHtml(null);});}
+function claimText(h,c,i,r){
+  if(!c.slot) return c.t;
+  return c.t.replace('{}',r?`<b class="slotw">${c.slot.answer}</b>`:blankHtml(B.slots[slotKey(h,i)]));
+}
+// 選んでいる主張が空欄つきで、まだ言葉を選んでいないとき true
+function needSlot(){
+  if(B.pick||B.claim==null||!B.hyp) return false;
+  const h=HYPS.find(x=>x.id===B.hyp), c=h.claims[B.claim];
+  return !!c.slot&&!B.slots[slotKey(h,B.claim)];
+}
 function openBoard(pick,round){
   if(!['explore','interro'].includes(S.mode)) return;
   if(S.mode==='explore'&&pick) return;
@@ -85,11 +104,13 @@ function renderBoard(){
                    L.b.howTo;
       $('#hview').innerHTML=
         `<div class="hcard">${st==='refuted'?`<div class="stamp${slam}">${L.b.stampNg}</div>`:st==='proven'?`<div class="stamp ok${slam}">${L.b.stampOk}</div>`:''}
-          <div class="hno">${L.b.tab(h.no)}</div><h2>${h.title}</h2><p class="sum">${h.summary}</p>
+          <div class="hno">${L.b.tab(h.no)}</div><h2>${h.title}</h2><p class="sum">${fillSum(h)}</p>
           <button class="btn small" data-replay="${h.id}">${L.b.replay}</button></div>
          <p class="guide">${guide}</p>
          <ul class="claims">${h.claims.map((c,i)=>{const r=cs[i];
-           return `<li class="claim ${r||''} ${B.claim===i?'sel':''}" data-c="${i}"><span class="mark">${r==='ok'?'✔':r==='ng'?'✖':L.b.unchecked}</span><div><div class="ct">${c.t}</div>${r?`<div class="why">${c.why}</div>`:''}</div></li>`;}).join('')}</ul>`;
+           // 空欄つきの主張を選んでいるときは、その下に空欄の候補を並べる
+           const ch=c.slot&&!r&&B.claim===i&&!S.review?`<div class="slotch">${c.slot.choices.map(w=>`<button class="btn small slotb ${B.slots[slotKey(h,i)]===w?'sel':''}" data-s="${w}">${w}</button>`).join('')}</div>`:'';
+           return `<li class="claim ${r||''} ${B.claim===i?'sel':''}" data-c="${i}"><span class="mark">${r==='ok'?'✔':r==='ng'?'✖':L.b.unchecked}</span><div><div class="ct">${claimText(h,c,i,r)}</div>${ch}${r?`<div class="why">${c.why}</div>`:''}</div></li>`;}).join('')}</ul>`;
       if(slam) slamStamp();
     }
   }
@@ -98,14 +119,15 @@ function renderBoard(){
   $('#evdetail').innerHTML=B.ev?`<b>${EV[B.ev].name}</b><br>${EV[B.ev].desc}`:`<span class="muted">${L.b.evHint}</span>`;
   let msg=B.msg;
   if(!msg&&!B.pick){
-    if(B.claim!=null&&!B.ev) msg=`<span class="muted">${L.b.pickEv}</span>`;
+    if(needSlot()) msg=`<span class="muted">${L.b.pickSlot}</span>`;
+    else if(B.claim!=null&&!B.ev) msg=`<span class="muted">${L.b.pickEv}</span>`;
     else if(B.ev&&B.claim==null&&B.hyp&&hypStatus(HYPS.find(x=>x.id===B.hyp))==='open') msg=`<span class="muted">${L.b.pickClaim}</span>`;
   }
   $('#bmsg').innerHTML=msg||'';
   let btn='';
   if(B.act) btn=`<button class="btn gold" data-act>${B.act.label}</button>`;
   else if(B.pick&&B.ev) btn=`<button class="btn gold" data-present>${L.b.present(EV[B.ev].name)}</button>`;
-  else if(!B.pick&&B.claim!=null&&B.ev) btn=`<button class="btn gold" data-present>${L.b.think}</button>`;
+  else if(!B.pick&&B.claim!=null&&B.ev&&!needSlot()) btn=`<button class="btn gold" data-present>${L.b.think}</button>`;
   $('#bact').innerHTML=btn;
 }
 // 推理が確定／否定された瞬間：判が降ってきて、ぽん！と押される
@@ -119,6 +141,12 @@ function slamStamp(){
 }
 function doPresent(){
   const h=HYPS.find(x=>x.id===B.hyp), c=h.claims[B.claim], st=S.hyps[h.id];
+  // 空欄の言葉が違うと、物証が合っていても裏付けにならない
+  const w=c.slot&&B.slots[slotKey(h,B.claim)];
+  if(c.slot&&c.ev.includes(B.ev)&&w!==c.slot.answer){
+    B.msg=`<span class="muted">${L.b.slotMiss(w)}</span>`;
+    AU.sfx('wrong'); renderBoard(); return;
+  }
   if(c.ev.includes(B.ev)){
     st.claims[B.claim]=c.truth?'ok':'ng';
     B.msg=c.truth?`<b class="okc">${L.b.ok}</b>　${c.why}`:`<b class="ngc">${L.b.ng}</b>　${c.why}`;
@@ -144,10 +172,11 @@ function doPresent(){
   renderBoard();
 }
 $('#board').addEventListener('click',e=>{
-  const t=e.target.closest('[data-h],[data-c],[data-e],[data-present],[data-act],[data-replay],#bclose');
+  const t=e.target.closest('[data-s],[data-h],[data-c],[data-e],[data-present],[data-act],[data-replay],#bclose');
   if(!t) return;
   if(t.id==='bclose'){closeBoard(true); return;}
-  if(t.dataset.h||t.dataset.c!=null||t.dataset.e) AU.sfx('inspect');
+  if(t.dataset.h||t.dataset.c!=null||t.dataset.e||t.dataset.s) AU.sfx('inspect');
+  if(t.dataset.s){const h=HYPS.find(x=>x.id===B.hyp); B.slots[slotKey(h,B.claim)]=t.dataset.s; B.msg=''; renderBoard(); return;}
   if(t.dataset.h){B.hyp=t.dataset.h; B.claim=null; B.msg=''; renderBoard(); return;}
   if(t.dataset.c!=null){
     const h=HYPS.find(x=>x.id===B.hyp), i=+t.dataset.c;

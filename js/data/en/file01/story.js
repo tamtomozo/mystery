@@ -26,7 +26,7 @@ defCase('file01',{
   },
   hint0:'Start with the basics of a locked room. The key, the window, and the state of the body.',
   provenLine:'...Good work. Now we can bring Kashiwagi in.',
-  finalIntro:'An inside job... huh. Back up every claim in this deduction with evidence. Do that, and we interrogate.',
+  finalIntro:'An inside job... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim, and we interrogate.',
   phaseGuide:{2:()=>guideGarden()},
 
   suspect:'Kashiwagi',

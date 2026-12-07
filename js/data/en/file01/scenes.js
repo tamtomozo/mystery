@@ -66,7 +66,8 @@ defCase('file01',{SCENES:{
     {text:'Then the culprit crossed the garden and fled out through the gate—'},
     {text:'The locked room is solved. But did the culprit really escape “outside”?'},
   ],
-  h4:()=>[
+  // Claims 1 (where he came back in) and 2 (the time) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), door=slotWord(h,0), time=slotWord(h,1); return [
     {title:'Deduction 4',sub:'An Inside Job'},
     {map:'study'},
     {spawn:'M',x:12.5,y:11.4,label:'Kurosaki'},
@@ -89,13 +90,18 @@ defCase('file01',{SCENES:{
     {text:'He climbed out the window into the garden and fastened the latch with fishing line. The locked room was complete.'},
     {map:'garden'},
     {spawn:'G',x:9.5,y:3.5,label:'Kashiwagi'},
-    {text:'22:00. The rain had already stopped.'},
+    {text:time?'22:00. The rain had already stopped.':'What time was it? — That’s still a blank.'},
     {move:'G',to:[[9.5,4.5],[12,4.5]]},
     {fx:'sparkle',x:11.5,y:3.5},
     {text:'Kashiwagi didn’t notice the cufflink he dropped in the shrubs.'},
-    {move:'G',to:[[16.5,4.5],[16.5,3.2]]},
-    {remove:'G'},
-    {text:'Leaving footprints in the mud, he went back inside through the back door.'},
-    {text:'If every claim is backed by evidence — this is the truth.'},
-  ],
+    ...(door?[
+      {move:'G',to:[[16.5,4.5],[16.5,3.2]]},
+      {remove:'G'},
+      {text:'Leaving footprints in the mud, he went back inside through the back door.'},
+    ]:[
+      {remove:'G'},
+      {text:'And how did Kashiwagi get back inside? — That’s still a blank, too.'},
+    ]),
+    {text:door&&time?'If every claim is backed by evidence — this is the truth.':'Fill in the blanks with evidence. Then — this will be the truth.'},
+  ];},
 }});

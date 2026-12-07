@@ -143,6 +143,9 @@ const L={
     progressed:'The investigation has moved forward. New places to examine will appear at the scene.',
     allProven:'Every claim is supported. — This is the truth.',
     goTak:'Report to Takizawa, and you can head to the interrogation room.',
+    blank:'?',
+    pickSlot:'Choose a word for the blank, then cross-check it against the evidence.',
+    slotMiss:w=>`...“${w}” doesn’t fit this evidence. Rethink the word for the blank.`,
     miss:['...This evidence neither breaks the claim nor supports it.','That doesn’t seem related. Try another piece of evidence.','They don’t connect. Read the claim again carefully.'],
   },
 

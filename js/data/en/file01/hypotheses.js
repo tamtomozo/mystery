@@ -32,10 +32,11 @@ defCase('file01',{HYPS:[
      {t:'The culprit was an outsider who fled through the gate',truth:false,ev:['footprint','gate'],why:'The footprints lead to the back door, not the gate — and the gate was shut all night. The culprit is inside the manor!'},
    ]},
   {id:'h4',no:'4',title:'An Inside Job',requires:['footprint','button','ledger','rain'],final:true,
-   summary:'Confronted about the doctored ledger, the secretary Kashiwagi struck the master with the bronze statue. He climbed out the window, fastened the latch with a line, and crossed the rain-soaked garden back into the manor through the back door.',
+   // Claims 1 and 2 have blanks ({} — see slot in js/game/board.js). {0} {1} in the summary stay blank until that claim is supported
+   summary:'Confronted about the doctored ledger, the secretary Kashiwagi struck the master with the bronze statue. He climbed out the window, fastened the latch with a line, and some time after {1} crossed the garden back into the manor through the {0}.',
    claims:[
-     {t:'The culprit is someone inside the manor who came back through the back door',truth:true,ev:['footprint','gate'],why:'The footprints lead to the back door, and no one passed through the gate. The culprit is someone inside the manor.'},
-     {t:'The culprit went into the garden after the rain stopped at 22:00',truth:true,ev:['rain'],why:'The rain stopped at 22:00. Since the footprints weren’t washed away, it was after 22:00.'},
+     {t:'The culprit is someone inside the manor who came back in through the {}',slot:{choices:['gate','back door','window'],answer:'back door'},truth:true,ev:['footprint','gate'],why:'The footprints lead to the back door, and no one passed through the gate. The culprit is someone inside the manor.'},
+     {t:'The culprit went into the garden no earlier than {}',slot:{choices:['21:00','22:00','23:00'],answer:'22:00'},truth:true,ev:['rain'],why:'The rain stopped at 22:00. Since the footprints weren’t washed away, the culprit went into the garden after 22:00.'},
      {t:'The window was locked from outside using a line',truth:true,ev:['thread','scratch'],why:'A looped fishing line and a scratch on the frame. The locked room was made from outside.'},
      {t:'The culprit had a motive: the doctored ledger',truth:true,ev:['ledger'],why:'The ledger shows signs of tampering, with a note: “Question Kashiwagi about this.”'},
      {t:'The culprit’s initial is “K”',truth:true,ev:['button'],why:'The cufflink under the window is engraved “K.” — K for Kashiwagi.'},

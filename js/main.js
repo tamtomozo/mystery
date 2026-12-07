@@ -50,7 +50,7 @@ function enterCase(id){
   $('#title').classList.add('hidden'); $('#files').classList.add('hidden'); $('#app').classList.remove('menu');
   $('#boardBtn').classList.remove('hidden');
   S.ev=[]; S.hyps={}; S.flags={}; S.phaseShown=0; S.seenEv=new Set(); S.round=0;
-  B.hyp=null; dq.length=0; SCN=null; hideDlg();
+  B.hyp=null; B.slots={}; dq.length=0; SCN=null; hideDlg();
 }
 function continueGame(id,d){
   enterCase(id);
