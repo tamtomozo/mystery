@@ -21,7 +21,7 @@ defCase('file01',{CURIO:{map:'study',x:2,y:1,
   }}});
 
 defCase('file02',{CURIO:{map:'gallery',x:18,y:12,
-  hint:'By the way, there’s supposedly an old notebook sitting under the shop register. ...Nothing to do with the case. Take a look if you feel like it.',
+  hint:'By the way, there was an old notebook sitting under the shop register. ...Nothing to do with the case. Take a look if you feel like it.',
   name:'Old Guest Book',
   desc:'Under the shop register: a visitors’ book from twenty years ago. In a child’s big letters: “i hope i see the detective with the red umbrella again.” The name line is blank.',
   find(){
@@ -57,7 +57,7 @@ defCase('file04',{CURIO:{map:'dojo',x:18,y:1,
   }}});
 
 defCase('file05',{CURIO:{map:'school',x:7,y:1,
-  hint:'By the way, someone apparently left an original in the staff-room copier. ...Everyone’s busy clearing out for the closing, I suppose.',
+  hint:'By the way, the staff-room copier. There was an original left under the lid. ...Not the closing-ceremony invitation, either.',
   name:'Copy of a Transfer Record',
   desc:'Left on the copier glass: a copy of a pupil transfer record from twenty years ago. The child’s name is blacked out, and the guardian line is blank. The only note: “Taken in by: a member of the prefectural police.”',
   find(){
