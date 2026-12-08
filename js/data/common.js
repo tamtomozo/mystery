@@ -80,7 +80,18 @@ function solidOf(id){
 /* =========================================================
    滝沢（先輩刑事）のヒント
    ========================================================= */
+// 解決済みの事件を遊び直しているとき、気になる物証をまだ見つけていなければ、滝沢が隠し場所をほのめかす（事件データの CURIO.hint）
+// いつもの話のあとに足す。選択肢（取調べへ向かうか）や、予約された処理（FILE.06・07 はそのまま取調べへ移る）があるときは、その前に入れる
 function talkTakizawa(){
+  const n=dq.length;
+  takizawaTalk();
+  const c=CASE.CURIO;
+  if(!c||!c.hint||!isCleared(CASE.id)||curioFound(CASE.id)||S.flags.curio) return;
+  const line={name:L.tak,text:c.hint};
+  const k=dq.findIndex((d,i)=>i>=n&&(d.choices||d.fn));
+  if(k<0) dq.push(line); else dq.splice(k,0,line);
+}
+function takizawaTalk(){
   const ul=unlockedHyps(), n=ul.length, cur=ul[n-1];
   if(n===0){
     const miss=HYPS[0].requires.filter(id=>!has(id));
