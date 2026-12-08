@@ -29,7 +29,7 @@ defCase('file02',{CURIO:{map:'gallery',x:18,y:12,
     say(ME,'...On the shelf under the register, an old notebook. The cover says “To Our Visitors.”');
     sys('A visitors’ book from twenty years ago. On one page, in a child’s big letters: “i hope i see the detective with the red umbrella again.”');
     say(ME,'The name line is blank.');
-    say(ME,'The detective with the red umbrella... Why does that sound familiar?');
+    say(ME,'The detective with the red umbrella. ...When you were small, that was what you called someone.');
   }}});
 
 defCase('file03',{CURIO:{map:'office',x:5,y:7,

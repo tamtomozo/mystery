@@ -61,6 +61,8 @@ const LOOK={
   ashida:   {coat:'#e8eef2',coat2:'#c8d2da',hair:'#3a2a20'},
   mugi:     {dog:true,fur:'#c8843a',collar:'#c8302a',bell:true},
   kotetsu:  {dog:true,fur:'#d08a3c',collar:'#c8302a'},
+  // FILE.10
+  sakaki:   {coat:'#5a4a3e',coat2:'#4a3d33',hair:'#d0ccc4',tie:'#3a2a4a'},
 };
 
 /* ---------- マップ（取調室は全事件で共通。現場のマップは各事件のフォルダで足す） ---------- */

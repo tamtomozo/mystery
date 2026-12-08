@@ -196,6 +196,7 @@ function renderScene(t){
   g.globalCompositeOperation='multiply'; g.fillStyle='#cdb083'; g.fillRect(0,0,PW,PH);
   g.globalCompositeOperation='source-over'; g.fillStyle='rgba(25,15,5,.25)'; g.fillRect(0,0,PW,PH);
   for(const a of acts) drawPerson(g,a.x*TS,a.y*TS,{shadow:true,dir:a.dir,walking:a.walking,fallen:a.fallen,carry:a.carry,small:a.small,dog:a.dog},t);
+  const sm=MAPDEF[SCN.map]; if(sm&&sm.rain) drawRain(g,t,sm.rain);   // 雨の夜の再現（FILE.10）
   for(const a of acts) if(a.label) drawLabel(g,a.label,a.x*TS,a.y*TS-(a.fallen?16:22),'#f3d9b0','rgba(40,10,5,.7)');
   for(const f of SCN.fx){
     const p=Math.min(1,f.t/f.dur), X=f.x*TS, Y=f.y*TS;

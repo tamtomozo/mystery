@@ -89,9 +89,10 @@ const L={
       lead:'At Shiomi Land, a little seaside amusement park, a boy vanishes on his tenth birthday. The ransom: 3,120,000 yen. The bag his father left in a Ferris wheel gondola disappears in midair, right before the detectives’ eyes. — Thirty minutes until five o’clock.'},
     file08:{title:'Every Word Through the Wall',
       lead:'Narumi Pen, a fountain-pen maker, is seventy years old. Whatever its board says behind closed doors turns up, word for word, in the trade paper the next morning. There is no bug in the room, phones are left at the door, and the minutes sit in a safe. — So how are the voices getting out?'},
-    file10:{title:'Hidden Truth'},
     file09:{title:'The Five-Thirty Walk',
       lead:'In Sakuragaoka, a hillside town, Mugi — a fourteen-year-old dog — has vanished from her yard. The letter that reached police headquarters came from a ten-year-old girl. And the neighbors say that every dawn, the girl’s grandmother, who died last year, still takes Mugi for her walk. — Where did Mugi go?'},
+    file10:{title:'Hidden Truth',
+      lead:'Twenty years ago, on a rainy night, fire broke out in the Ferris wheel machine room at Shiomi Land, a seaside amusement park. The one taken into custody was a thirteen-year-old boy — your brother. The curious evidence left at nine crime scenes leads back to that night. — Before the seized evidence is thrown out tomorrow morning.'},
   },
 
   /* Takizawa's hints (common.js) */
@@ -166,13 +167,12 @@ const L={
   penRecord:(n,r)=>`Red marks: ${n}　Stamp: “${r}”`,
   /* Curious evidence (js/game/curio.js) */
   curioGot:name=>`Got curious evidence: “${name}.” ...It doesn’t seem to fit any deduction.`,
-  curioAllBand:{title:'One Line',sub:'— FILE.10 has been added to the case files'},
+  curioAllBand:{title:'One Line',sub:'— Case file FILE.10 is now open'},
   curioAll:['The nine pieces of curious evidence connect into one line.','A rainy night twenty years ago. A child with a red umbrella. An off-duty detective who left no name.','And someone who left them, one by one, at your crime scenes.'],
   curioRec:name=>`Curious evidence: ${name}`,
   curioRecNone:'Curious evidence: ? (something else is still out there at the scene)',
   curioLine:name=>name?`Curious evidence: ${name}`:'Curious evidence: ? (not found yet)',
   curioFileLead:'At each of the nine crime scenes, one piece of “curious evidence” has been left behind — nothing to do with the case. Find them all, and this case file opens.',
-  curioFileAll:'The nine pieces of curious evidence connect into one line. — What happened on that rainy night twenty years ago?<br>This case file isn’t ready yet.',
   curioCountLabel:'Curious evidence found: ',
   rank:{gold:'BRILLIANT',solved:'SOLVED',hard:'SCRAPED BY'},
   rankBadge:{gold:'Brilliant',solved:'Solved',hard:'Scraped by'},
@@ -212,6 +212,7 @@ const L={
       file07:[['Wheel Operator','Shokichi Kaji'],['Father','Kyosuke Asakura'],['The Birthday Boy','Minato Asakura'],['Uncle','Toru Asakura'],['Housekeeper','Haru']],
       file08:[['Master of the Nib Workshop','Kihei Tatsumi'],['President','Shiho Narumi'],['Chairman','Shuzo Narumi'],['Managing Director','Kusumi'],['Secretary','Mizuhara'],['Nib Grinder','Kuramochi'],['Daito Stationery','Chihaya']],
       file09:[['The Client','Hinata Kasuga'],['Hinata’s Father','Kohei Kasuga'],['Hinata’s Mother','Satomi Kasuga'],['The Kasugas’ Neighbor','Tetsuji Gondo'],['Vet','Ashida'],['Tail House','Onodera'],['Tofu Shop','Matsui'],['Liquor Store','Omori'],['Paperboy','Segawa'],['The Omoris’ Shiba','Kotetsu'],['The Kasugas’ Shiba','Mugi']],
+      file10:[['Former Manager, Shiomi Land','Sakaki'],['Wheel Operator','Shokichi Kaji'],['Juvenile Division Detective','Miyoshi'],['The Thirteen-Year-Old Boy','Your Brother'],['Admin','Komatsu']],
     },
   },
 

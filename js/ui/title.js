@@ -36,6 +36,7 @@ const FSTATUS=L.fstatus;
 function prevFile(f){const i=FILES.indexOf(f); return i>0?FILES[i-1]:null;}
 function isOpen(f){
   if(!f.ready) return false;
+  if(f.curio) return allCurios();   // FILE.10 は、9つの気になる物証がそろうと開く（ひとつ前の事件とは関係なく）
   const p=prevFile(f);
   return !p||isCleared(p.id)||isCleared(f.id)||!!(f.save&&f.save());
 }
@@ -68,10 +69,11 @@ function renderFiles(){
     // 解決済みの事件は、いちばんよい判（名推理／解決済／辛勝）を札に出す
     const rk=st==='solved'?fileRank(f.id):null;
     if(rk) b.classList.add('rk-'+rk);
-    // FILE.10 は、気になる物証の数を札に出す。9つそろうまで題名は伏せる
-    if(f.curio){b.classList.add('curio'); if(allCurios()) b.classList.add('all');}
-    const tt=f.curio?(allCurios()?f.title:L.unknown):isOpen(f)?f.title:L.unknown;
-    const badge=f.curio?`${curioCount()} / ${curioCases().length}`:rk?L.rankBadge[rk]:FSTATUS[st];
+    // FILE.10 は、9つそろうまで、気になる物証の数を札に出して、題名は伏せる。そろったら、ほかの事件と同じ札になる
+    const shadow=f.curio&&!allCurios();
+    if(f.curio){b.classList.add('curio'); if(!shadow) b.classList.add('all');}
+    const tt=isOpen(f)?f.title:L.unknown;
+    const badge=shadow?`${curioCount()} / ${curioCases().length}`:rk?L.rankBadge[rk]:FSTATUS[st];
     b.innerHTML=`<span class="no">${f.no}</span><span class="tt">${tt}</span><span class="badge">${badge}</span>`;
     b.onclick=e=>{
       e.stopPropagation(); if(FS.busy) return;
@@ -83,14 +85,14 @@ function renderFiles(){
 
   const f=FILES[FS.sel], st=fileStatus(f), el=$('#fdetail');
   el.className=st;
-  if(f.curio){
-    // FILE.10：9つの事件の気になる物証を、見つけたものは名前で、まだのものは「？」の影で並べる
-    const all=allCurios();
+  // FILE.10：9つの事件の気になる物証を、見つけたものは名前で、まだのものは「？」の影で並べる
+  const cgrid=()=>`<div class="cgrid">${curioCases().map(id=>{const g=curioFound(id), c=FILES.find(x=>x.id===id);
+    return `<div class="cslot ${g?'on':''}"><span class="cno">${c.no}</span><span class="cname">${g?CASES[id].CURIO.name:'？'}</span></div>`;}).join('')}</div>`;
+  if(f.curio&&!allCurios()){
     el.classList.add('curio');
-    el.innerHTML=`<div class="fd-no">${f.no}</div><h2>${all?f.title:L.unknown}</h2>
-      <p class="fd-lead">${all?L.curioFileAll:L.curioFileLead}</p>
-      <div class="cgrid">${curioCases().map(id=>{const g=curioFound(id), c=FILES.find(x=>x.id===id);
-        return `<div class="cslot ${g?'on':''}"><span class="cno">${c.no}</span><span class="cname">${g?CASES[id].CURIO.name:'？'}</span></div>`;}).join('')}</div>
+    el.innerHTML=`<div class="fd-no">${f.no}</div><h2>${L.unknown}</h2>
+      <p class="fd-lead">${L.curioFileLead}</p>
+      ${cgrid()}
       <div class="fd-stat">${L.curioCountLabel}<b>${curioCount()} / ${curioCases().length}</b></div>`;
   }else if(!f.ready){
     el.innerHTML=`<div class="fd-no">${f.no}</div><h2>${L.lockedTitle}</h2>
@@ -105,6 +107,7 @@ function renderFiles(){
     el.innerHTML=`${rk?`<div class="fstamp ${rk}${slam?' slam':''}">${L.rank[rk]}</div>`:''}
       <div class="fd-no">${f.no}</div><h2>${f.title}</h2>
       <p class="fd-lead">${f.lead}</p>
+      ${f.curio?cgrid():''}
       <div class="fd-stat">${L.statusLabel}<b>${FSTATUS[st]}</b></div>
       ${d?`<div class="fd-save">${L.lastSave}${saveSummary(f,d)}</div>`:''}
       ${rk?`<div class="fd-save">${best==null?L.bestPensNone(penBorder(f.id)):L.bestPens(best,penBorder(f.id))}</div>`:''}

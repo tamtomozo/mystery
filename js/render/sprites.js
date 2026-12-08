@@ -55,8 +55,9 @@ function drawPerson(g,x,y,o,t){
   RR(g,coat,-11,-5,22,15,7);
   if(o.tie&&!sh){R(g,'#eee',-3,-5,6,4); R(g,o.tie,-1,-3,2,7);}
   const dir=o.fallen?'down':(o.dir||'down'), [dx,dy]=DIRV[dir];
-  // 持ち物：体の前に抱える（panel＝布をかけたパネル／flower＝スタンド花／pudding＝プリン／letter＝封筒／capsule＝錆びた缶／reel＝16ミリのリール／handle＝シャッターの巻き上げハンドル／bag＝青いスポーツバッグ／dog＝抱えた犬）
-  if(o.carry){
+  // 持ち物：体の前に抱える（panel＝布をかけたパネル／flower＝スタンド花／pudding＝プリン／letter＝封筒／capsule＝錆びた缶／reel＝16ミリのリール／handle＝シャッターの巻き上げハンドル／bag＝青いスポーツバッグ／dog＝抱えた犬／can＝灯油缶）
+  // umbrella（差した傘）は、頭の上にかぶせて描く（下の頭のあと）
+  if(o.carry&&o.carry!=='umbrella'){
     g.save(); g.shadowBlur=0; g.globalAlpha=1;
     const cx=dx*10, cy=dy*9+3;
     if(o.carry==='panel'){
@@ -88,6 +89,9 @@ function drawPerson(g,x,y,o,t){
       E(g,f,cx,cy+1,9,5.5); E(g,'#f0e2c4',cx,cy+3,5,2);
       C(g,f,cx+(dx||1)*7,cy-2,4.2); E(g,'#f0e2c4',cx+(dx||1)*9.6,cy-1.4,2,1.6);
       C(g,f,cx-(dx||1)*8,cy-1,2.6); R(g,'#c8302a',cx+(dx||1)*4-1,cy-5,2,6);
+    }else if(o.carry==='can'){   // 灯油缶（FILE.10）
+      RR(g,'#c8382a',cx-5,cy-6,10,12,2); R(g,'#a82a20',cx-5,cy+3,10,1.4);
+      R(g,'#3a4a8a',cx+1,cy-8,3,2.4); g.strokeStyle='#8a2018'; g.lineWidth=1.4; g.beginPath(); g.moveTo(cx-3,cy-6); g.lineTo(cx-3,cy-8.5); g.lineTo(cx,cy-8.5); g.stroke();
     }
     g.restore();
   }
@@ -103,6 +107,17 @@ function drawPerson(g,x,y,o,t){
     if(dir==='up') g.arc(hx,hy,7.4,0,Math.PI*2);
     else{const a=Math.atan2(dy,dx); g.arc(hx,hy,7.4,a+Math.PI*.42,a+Math.PI*1.58); g.closePath();}
     g.fill();
+  }
+  // 差した赤い傘（FILE.10 の六歳のあなた）。推理シーンの影の姿でも、色のまま描く
+  if(o.carry==='umbrella'){
+    g.shadowBlur=0; g.globalAlpha=1;
+    const ux=hx+dx*1.5, uy=hy-2+dy*1.5;
+    C(g,'rgba(0,0,0,.25)',ux+1.5,uy+2.5,13);
+    C(g,'#c8302a',ux,uy,13);
+    g.strokeStyle='#8e1e18'; g.lineWidth=1;
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2; g.beginPath(); g.moveTo(ux,uy); g.lineTo(ux+Math.cos(a)*13,uy+Math.sin(a)*13); g.stroke();}
+    g.beginPath(); g.arc(ux,uy,13,0,Math.PI*2); g.stroke();
+    C(g,'#e8d8c0',ux,uy,1.6);
   }
   g.restore();
 }

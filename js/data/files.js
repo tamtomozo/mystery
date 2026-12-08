@@ -23,6 +23,6 @@ const FILES=[
   caseFile('file07','FILE.07'),
   caseFile('file08','FILE.08'),
   caseFile('file09','FILE.09'),
-  // 9つの事件の「気になる物証」をすべて見つけると加わる（js/game/curio.js）。中身はまだない
-  {id:'file10',no:'FILE.10',title:L.files.file10.title,lead:'',ready:false,curio:true},
+  // 9つの事件の「気になる物証」をすべて見つけると開く（js/game/curio.js・js/ui/title.js）。それまでは影のまま並ぶ
+  {...caseFile('file10','FILE.10'),curio:true},
 ];
