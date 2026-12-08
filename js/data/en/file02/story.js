@@ -26,7 +26,7 @@ defCase('file02',{
   },
   hint0:'First, figure out what was swapped. Then, when the real one was last confirmed.',
   provenLine:'...Good work. Let’s go talk to Ms. Hayase.',
-  finalIntro:'The curator, Hayase... huh. Back up every claim in this deduction with evidence. Do that, and we interrogate.',
+  finalIntro:'The curator, Hayase... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim, and we interrogate.',
   phaseGuide:{2:()=>guideHall()},
 
   suspect:'Hayase',

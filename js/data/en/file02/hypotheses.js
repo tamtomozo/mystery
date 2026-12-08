@@ -32,12 +32,13 @@ defCase('file02',{HYPS:[
      {t:'The Director was in the building at the time',truth:false,ev:['exit','alibi'],why:'The Director left through the staff exit at 19:00 and never came back. Around 20:00 he was at a café by the station. He wasn’t in the building!'},
    ]},
   {id:'h4',no:'4',title:'The Curator Did It',requires:['flower','pc','order','fax','real'],final:true,
-   summary:'While Iwata was out on patrol and the security office sat empty, the curator Hayase fed the previous night’s footage into the entrance camera’s recording. She opened the case with the maintenance key and, at 20:14, swapped the real jewel for the spare replica. She hid the real one among the shop display and slipped past the bag check.',
+   // Claims 3 and 4 have blanks ({} — see slot in js/game/board.js). {2} {3} in the summary stay blank until that claim is supported
+   summary:'While Iwata was out on patrol and the security office sat empty, the curator Hayase fed the previous night’s footage into the entrance camera’s recording. She opened the case with the maintenance key and, at 20:14, swapped the real jewel for the spare replica she had taken from the {3}. She hid the real one among the shop display, was back at her desk by {2}, and slipped past the bag check.',
    claims:[
      {t:'The entrance camera footage from the 20:00s was from the night before',truth:true,ev:['flower'],why:'The flower stand delivered at 19:30 isn’t in the 20:12 footage. That was from before the flowers arrived — the night before.'},
      {t:'The security office was empty during the 20:00s',truth:true,ev:['patrol'],why:'Iwata was on patrol from 20:00 to 20:35. The recorder and the maintenance key were both within reach.'},
-     {t:'Hayase was not in the curators’ office from 20:06 to 20:41',truth:true,ev:['pc'],why:'Hayase’s computer wasn’t touched once between 20:06 and 20:41.'},
-     {t:'The fake is the spare replica Hayase was keeping',truth:true,ev:['order'],why:'Hayase kept the spare replica in the curators’ office. Its box was empty.'},
+     {t:'Hayase was not in the curators’ office from 20:06 until {}',slot:{choices:['20:14','20:35','20:41'],answer:'20:41'},truth:true,ev:['pc'],why:'Hayase’s computer wasn’t touched once between 20:06 and 20:41.'},
+     {t:'The fake is the spare replica kept in the {}',slot:{choices:['museum shop','curators’ office','security office'],answer:'curators’ office'},truth:true,ev:['order'],why:'Hayase kept the spare replica in the curators’ office. Its box was empty.'},
      {t:'Hayase had a reason not to let the Azure Drop go',truth:true,ev:['fax'],why:'The auction house fax. After the exhibition, the Azure Drop would be sold — or so Hayase believed.'},
    ]},
 ]});

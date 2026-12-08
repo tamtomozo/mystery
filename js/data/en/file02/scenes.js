@@ -62,7 +62,8 @@ defCase('file02',{SCENES:{
     {text:'Then at 20:18, he walked out of the gallery as if nothing had happened.'},
     {text:'The footage and the timing match perfectly. But — was the Director really in the building then?'},
   ],
-  h4:()=>[
+  // Claims 3 (when she got back to her desk) and 4 (where the replica was kept) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), back=slotWord(h,2), room=slotWord(h,3); return [
     {title:'Deduction 4',sub:'The Curator Did It'},
     {map:'cam'},{clock:'19:32'},
     {spawn:'H',x:20.6,y:7.5,label:'Hayase',carry:'flower'},
@@ -91,7 +92,8 @@ defCase('file02',{SCENES:{
     {move:'H',to:[[9.5,9.5],[10,7.7]]},
     {fx:'lock',x:10,y:6.2},
     {fx:'sparkle',x:10,y:6.5},
-    {text:'20:14. She opened the case and swapped the real jewel for the spare replica she had been keeping.'},
+    {text:room?'20:14. She opened the case and swapped the real jewel for the spare replica she had brought from the curators’ office.':'20:14. She opened the case and swapped the real jewel for the spare replica.'},
+    ...(room?[]:[{text:'Where had that replica been kept? — That’s still a blank.'}]),
     {move:'H',to:[[12.6,9],[15.5,12.3]]},
     {fx:'sparkle',x:15.5,y:13.3},
     {text:'The real one went into the shop’s replica display. She quietly slipped it in as the 21st piece.'},
@@ -99,10 +101,16 @@ defCase('file02',{SCENES:{
     {remove:'H'},
     {map:'cam'},FLOWER,{clock:'20:30'},
     {text:'She returned the key and restored the recording. Beside the entrance, the flower stand is back in view—'},
+    ...(back?[
+      {clock:'20:41'},
+      {text:'20:41. Hayase was back at her desk, calmly proofreading the catalog as if nothing had happened.'},
+    ]:[
+      {text:'What time did Hayase get back to her desk? — That’s still a blank, too.'},
+    ]),
     {clock:'21:05'},
     {text:'21:05. After her bag was checked, Hayase walked out the staff exit carrying nothing.'},
-    {text:'If every claim is backed by evidence — this is the truth.'},
-  ],
+    {text:back&&room?'If every claim is backed by evidence — this is the truth.':'Fill in the blanks with evidence. Then — this will be the truth.'},
+  ];},
 
   /* ---------- Security camera footage (played on the security office monitor) ---------- */
   cam1815:()=>[
