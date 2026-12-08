@@ -50,12 +50,12 @@ function enterCase(id){
   $('#title').classList.add('hidden'); $('#files').classList.add('hidden'); $('#app').classList.remove('menu');
   $('#boardBtn').classList.remove('hidden');
   S.ev=[]; S.hyps={}; S.flags={}; S.phaseShown=0; S.seenEv=new Set(); S.round=0;
-  B.hyp=null; B.slots={}; dq.length=0; SCN=null; hideDlg();
+  B.hyp=null; B.slots={}; B.penShown=0; dq.length=0; SCN=null; hideDlg();
 }
 function continueGame(id,d){
   enterCase(id);
   S.ev=(d.ev||[]).filter(id=>EV[id]);
-  S.hyps=d.hyps||{}; S.flags=d.flags||{}; S.phaseShown=d.phaseShown||0; S.seenEv=new Set(d.seen||[]);
+  S.hyps=d.hyps||{}; S.flags=d.flags||{}; S.phaseShown=d.phaseShown||0; S.seenEv=new Set(d.seen||[]); B.penShown=pens();
   updateHud();
   if(d.map==='interro'){
     setMap('interro',10,9,'up'); S.mode='interro'; $('#boardBtn').classList.add('hidden');

@@ -42,13 +42,17 @@ function onPick(id){
     const ng=CASE.interroNg;
     say(CASE.suspect,ng[(Math.random()*ng.length)|0]); AU.sfx('wrong');
     say(L.okochi,L.whisper);
+    sys(missPen());   // 赤ペンが1本入る（次に物証を選ぶとき、ボードの見出しの横に線が引かれる）
     run(()=>round(i));
   }
   startDialog();
 }
 function confession(){
   $('#loc').textContent=L.interroRoom;
-  S.flags.confess=true; saveBoard(); clearSave(); S.firstClear=markCleared(CASE.id);
+  S.flags.confess=true; saveBoard(); clearSave();
+  // 初めての解決か、前よりよい判を取ったときは、FILE選択に戻ったところで判を押す
+  const first=markCleared(CASE.id), up=recordPens(CASE.id,pens());
+  S.firstClear=first||up;
   CASE.confession();
   band('event',{...L.truthBand,auto:3000});
   run(()=>showEnding());
@@ -65,7 +69,7 @@ function showEnding(){
   e.innerHTML=`<div class="einner">
     <h2>${L.solvedHead(f.no,f.title)}</h2>
     ${secs.map(s=>`<section class="esec">${s}</section>`).join('')}
-    <section class="esec erec"><h3>${L.record}</h3>${L.collected(S.ev.length,EV_TOTAL)}</section>
+    <section class="esec erec"><h3>${L.record}</h3>${L.collected(S.ev.length,EV_TOTAL)}<br>${L.penRecord(pens(),L.rank[rankOf(CASE.id,pens())])}</section>
     <div class="enext">${L.endNext}</div>
   </div><div class="pro-tap">▼</div>`;
   END.parts=[...e.querySelectorAll('.einner>*')]; END.step=0; END.at=0;

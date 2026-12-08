@@ -65,7 +65,10 @@ function renderFiles(){
   FILES.forEach((f,i)=>{
     const st=fileStatus(f), b=document.createElement('button');
     b.className=`fcard ${st}`+(i===FS.sel?' sel':'')+(i===FS.sel&&FS.level==='list'?' cur':'');
-    b.innerHTML=`<span class="no">${f.no}</span><span class="tt">${isOpen(f)?f.title:L.unknown}</span><span class="badge">${FSTATUS[st]}</span>`;
+    // 解決済みの事件は、いちばんよい判（名推理／解決済／辛勝）を札に出す
+    const rk=st==='solved'?fileRank(f.id):null;
+    if(rk) b.classList.add('rk-'+rk);
+    b.innerHTML=`<span class="no">${f.no}</span><span class="tt">${isOpen(f)?f.title:L.unknown}</span><span class="badge">${rk?L.rankBadge[rk]:FSTATUS[st]}</span>`;
     b.onclick=e=>{
       e.stopPropagation(); if(FS.busy) return;
       if(FS.sel!==i) AU.sfx('blip',520);
@@ -85,11 +88,13 @@ function renderFiles(){
   }else{
     const d=f.save&&f.save();
     const slam=FS.firstSolved===f.id; FS.firstSolved=null;
-    el.innerHTML=`${isCleared(f.id)?`<div class="fstamp${slam?' slam':''}">${L.solvedStamp}</div>`:''}
+    const rk=isCleared(f.id)&&fileRank(f.id), best=bestPens(f.id);
+    el.innerHTML=`${rk?`<div class="fstamp ${rk}${slam?' slam':''}">${L.rank[rk]}</div>`:''}
       <div class="fd-no">${f.no}</div><h2>${f.title}</h2>
       <p class="fd-lead">${f.lead}</p>
       <div class="fd-stat">${L.statusLabel}<b>${FSTATUS[st]}</b></div>
       ${d?`<div class="fd-save">${L.lastSave}${saveSummary(f,d)}</div>`:''}
+      ${rk?`<div class="fd-save">${best==null?L.bestPensNone(penBorder(f.id)):L.bestPens(best,penBorder(f.id))}</div>`:''}
       <div class="fd-acts"></div>
       ${d?`<div class="fd-note">${L.restartNote}</div>`:''}`;
     // 判が紙に当たる瞬間（css の stampFirst：0.6秒待って 0.55秒の 60% の時点）に、音と揺れを合わせる

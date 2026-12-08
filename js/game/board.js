@@ -4,7 +4,7 @@
 /* =========================================================
    捜査ボード（推理の検証）
    ========================================================= */
-const B={hyp:null,claim:null,ev:null,pick:false,round:0,msg:'',act:null,ret:'explore',slam:null,slots:{}};   // slam：判を押す演出をする推理のID。slots：空欄に選んでいる言葉（推理ID:主張の番号 → 言葉）
+const B={hyp:null,claim:null,ev:null,pick:false,round:0,msg:'',act:null,ret:'explore',slam:null,slots:{},penShown:0};   // penShown：もう描いた赤ペンの本数（増えた分だけ、線を引く動きをする）   // slam：判を押す演出をする推理のID。slots：空欄に選んでいる言葉（推理ID:主張の番号 → 言葉）
 
 /* 穴あきの主張（主張のデータの slot:{choices,answer}）
    主張の文の {} が空欄。プレイヤーが候補から言葉を選び、その言葉ごと物証と突き合わせる。
@@ -51,7 +51,7 @@ function openReview(id){
     S.ev=Object.keys(EV);
     S.hyps={}; for(const h of HYPS) S.hyps[h.id]={claims:Object.fromEntries(h.claims.map((c,i)=>[i,c.truth?'ok':'ng']))};
   }
-  S.seenEv=new Set(S.ev); S.flags={}; S.phaseShown=phase();
+  S.seenEv=new Set(S.ev); S.flags={pens:d&&d.pens||0}; S.phaseShown=phase(); B.penShown=pens();
   const note=d?L.b.reviewNote(new Date(d.time).toLocaleString(L.locale,{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})):L.b.reviewNoteAll;
   S.mode='board'; B.ret='files'; B.pick=false; B.round=0;
   const ul=unlockedHyps();
@@ -114,6 +114,7 @@ function renderBoard(){
       if(slam) slamStamp();
     }
   }
+  renderPens();
   $('#evnum').textContent=`${S.ev.length}/${EV_TOTAL}`;
   $('#evgrid').innerHTML=S.ev.length?S.ev.map(id=>`<button class="evc ${B.ev===id?'sel':''} ${S.seenEv.has(id)?'':'new'}" data-e="${id}"><span class="k">${EV[id].k}</span><span>${EV[id].name}</span></button>`).join(''):`<p class="empty">${L.b.noEv}</p>`;
   $('#evdetail').innerHTML=B.ev?`<b>${EV[B.ev].name}</b><br>${EV[B.ev].desc}`:`<span class="muted">${L.b.evHint}</span>`;
@@ -130,6 +131,22 @@ function renderBoard(){
   else if(!B.pick&&B.claim!=null&&B.ev&&!needSlot()) btn=`<button class="btn gold" data-present>${L.b.think}</button>`;
   $('#bact').innerHTML=btn;
 }
+// 捜査ボードの見出しの横に、赤ペンの線を本数だけ引く（5本ごとに間をあける。20本を超えた分は数字で）
+function renderPens(){
+  const n=pens(), el=$('#bpen');
+  if(!n){el.innerHTML=''; el.title=''; B.penShown=0; return;}
+  const show=Math.min(n,20), from=Math.min(B.penShown,show);
+  el.innerHTML=`<span class="plabel">${L.b.pens(n)}</span><span class="pen">${Array.from({length:show},(_,i)=>
+    `<i${i>=from?` class="new" style="animation-delay:${((i-from)*.12).toFixed(2)}s"`:''}></i>`).join('')}</span>${n>show?`<span class="pmore">+${n-show}</span>`:''}`;
+  el.title=L.b.penTitle;
+  B.penShown=n;
+}
+// 外したとき：赤ペンを1本足す。その事件で初めてなら、赤ペンの決まりを1行で知らせる文を返す
+function missPen(){
+  addPen(); saveGame();
+  return pens()===1?L.b.penFirst:L.b.penAdd;
+}
+const addPen=()=>{S.flags.pens=pens()+1;};
 // 推理が確定／否定された瞬間：判が降ってきて、ぽん！と押される
 // （css の .stamp.slam：0.25秒待って 0.55秒で押す。紙に当たるのは 60% の時点 ≒ 0.58秒。音と揺れをそこに合わせる）
 function slamStamp(){
@@ -144,7 +161,7 @@ function doPresent(){
   // 空欄の言葉が違うと、物証が合っていても裏付けにならない
   const w=c.slot&&B.slots[slotKey(h,B.claim)];
   if(c.slot&&c.ev.includes(B.ev)&&w!==c.slot.answer){
-    B.msg=`<span class="muted">${L.b.slotMiss(w)}</span>`;
+    B.msg=`<span class="muted">${L.b.slotMiss(w)}</span><br><span class="penc">${missPen()}</span>`;
     AU.sfx('wrong'); renderBoard(); return;
   }
   if(c.ev.includes(B.ev)){
@@ -166,7 +183,7 @@ function doPresent(){
     }
   }else{
     const ng=L.b.miss;
-    B.msg=`<span class="muted">${ng[(Math.random()*ng.length)|0]}</span>`;
+    B.msg=`<span class="muted">${ng[(Math.random()*ng.length)|0]}</span><br><span class="penc">${missPen()}</span>`;
     AU.sfx('wrong');
   }
   renderBoard();

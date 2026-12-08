@@ -2,6 +2,15 @@
 #board{position:fixed;inset:0;z-index:20;background:rgba(5,6,8,.86);display:flex;justify-content:center;padding:10px}
 #bwrap{width:min(980px,100%);background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
 .bhead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+/* 赤ペン：外した数だけ、見出しの横に朱の線が入る（5本ごとに間をあける）。増えた線は上から引かれる */
+#bpen{display:flex;align-items:center;gap:8px;margin:0 12px 0 auto;font-size:12px;color:#e07a66;letter-spacing:.08em}
+#bpen .pen{display:flex;align-items:center;flex-wrap:wrap;max-width:240px}
+#bpen i{display:block;width:3px;height:17px;margin-right:4px;background:var(--red);border-radius:2px;transform:rotate(20deg);transform-origin:50% 0}
+#bpen i:nth-child(5n){margin-right:11px}
+#bpen i.new{animation:penDraw .35s ease-out both}
+@keyframes penDraw{from{transform:rotate(20deg) scaleY(0);opacity:.3}to{transform:rotate(20deg) scaleY(1);opacity:1}}
+#bpen .pmore{font-weight:700}
+.penc{color:#e07a66;font-size:12.5px}
 #btitle{font-weight:700;letter-spacing:.2em;color:var(--gold)}
 /* 取調べで物証を選ぶとき：容疑者のセリフを上段に表示 */
 #bquote{position:relative;margin:14px 14px 4px;padding:16px 16px 12px;background:#26231e;border:1px solid rgba(214,176,97,.5);border-radius:10px}
