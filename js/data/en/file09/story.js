@@ -30,7 +30,7 @@ defCase('file09',{
     say('Takizawa','Go and meet your client first. The Kasugas’ house is just over that hedge.');
   },
   hint0:'Meet your client first. She’s by the doghouse in the Kasugas’ yard. Check the back gate Mugi went out by. And ask Noguchi on the street about the thefts.',
-  finalIntro:'Mr. Gondo next door... huh. Back up every claim in this deduction with evidence. Before the sun goes down.',
+  finalIntro:'Mr. Gondo next door... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim — before the sun goes down.',
   goTak:'Report to Takizawa.',
   // Once the truth is proven, face Gondo in front of the animal hospital across the river, then the interrogation (used by talkTakizawa in common.js)
   provenTalk(){

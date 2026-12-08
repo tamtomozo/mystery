@@ -35,14 +35,15 @@ defCase('file09',{HYPS:[
      {t:'Somewhere to hide Mugi was ready under the shrine floor',truth:true,ev:['hideout'],why:'A blanket, dog food, a water dish, a photo of Mugi. At the entrance: “MUGI’S HOUSE.”'},
      {t:'Hinata hid Mugi under the shrine floor',truth:false,ev:['bike'],why:'Mugi rode across Miharashi Bridge in a bicycle’s front basket, to the far side of the river — the opposite direction from the shrine. At that time, Hinata was asleep in her own bed!'},
    ]},
+  // Claims 4 and 6 have blanks ({} — see slot in js/game/board.js). {3} {5} in the summary stay blank until that claim is supported
   {id:'h4',no:'④',title:'The Gondo Theory',requires:['haruWalk','chanchanko','treats','diary','bench','clinic'],final:true,
-   summary:'For the year since Kiyo died, the one walking Mugi every morning at half past five, in Kiyo’s red padded vest, was Gondo from next door. Every night, Hinata undid the back gate’s latch from inside. That morning, Mugi collapsed at the bench at the top of the hill, where the walk turned for home. Gondo put her in his bicycle basket, took her across the river to the animal hospital, and checked her in under his own name. And he told no one.',
+   summary:'For the year since Kiyo died, the one walking Mugi every morning at half past five, in Kiyo’s red padded vest, was Gondo from next door. Every night, {3} undid the back gate’s latch from inside. That morning, Mugi collapsed at the bench at the top of the hill, where the walk turned for home. Gondo put her in his bicycle basket, took her to the {5}, and left her there under his own name. And he told no one.',
    claims:[
      {t:'This past year’s “Kiyo,” walking Mugi, was not Kiyo',truth:true,ev:['haruWalk'],why:'Their wrists stuck out of the vest’s sleeves. On small Kiyo, the sleeves came down over the backs of her hands.'},
      {t:'The one wearing the red padded vest was Gondo',truth:true,ev:['chanchanko'],why:'Kiyo’s vest was hanging inside out on Gondo’s washing line, the front thick with Mugi’s hair.'},
      {t:'Gondo is no dog-hater',truth:true,ev:['treats'],why:'In the toolbox on his veranda: chicken dog treats and a well-worn red leash. The same treats Kiyo used to give her.'},
-     {t:'Hinata undid the back gate’s latch from inside',truth:true,ev:['diary','latch'],why:'“Grandma comes to take Mugi for her walk. So before bed, I undo the latch.” Nearly every night for a year.'},
+     {t:'{} undid the back gate’s latch from inside',slot:{choices:['Satomi','Hinata','Kohei'],answer:'Hinata'},truth:true,ev:['diary','latch'],why:'“Grandma comes to take Mugi for her walk. So before bed, I undo the latch.” Nearly every night for a year.'},
      {t:'That morning, Mugi collapsed at the bench on the hill',truth:true,ev:['bench'],why:'In the mud: the hollow where a dog lay, and Mugi’s bell. Beside them, bicycle tracks and big rubber-boot prints.'},
-     {t:'Gondo took Mugi to the animal hospital across the river',truth:true,ev:['clinic','bike'],why:'At 6:07, a Shiba with a heart attack was brought into Ashida Animal Hospital by “Gondo.” Mugi is still there.'},
+     {t:'Gondo took Mugi to the {}',slot:{choices:['hideout under the shrine','station police box','animal hospital across the river'],answer:'animal hospital across the river'},truth:true,ev:['clinic','bike'],why:'At 6:07, a Shiba with a heart attack was brought into Ashida Animal Hospital by “Gondo.” Mugi is still there.'},
    ]},
 ]});

@@ -77,7 +77,8 @@ defCase('file09',{SCENES:{
     {text:'Hinata goes home and slips back into bed as if nothing happened. “Grandma took Mugi.”'},
     {text:'But — did Mugi really go toward the shrine?'},
   ],
-  h4:()=>[
+  // Claims 4 (who undid the latch) and 6 (where Mugi was taken) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), latch=slotWord(h,3), dest=slotWord(h,5); return [
     {title:'Deduction ④',sub:'The Gondo Theory'},
     {map:'sakura'},{clock:'Sat 5:25'},
     {spawn:'D',x:7.5,y:2.3,label:'Mugi',dir:'down',dog:true},
@@ -85,7 +86,8 @@ defCase('file09',{SCENES:{
     {text:'For a year now, every morning at half past five, Gondo next door has slipped his arms into Kiyo’s red padded vest.'},
     {move:'G',to:[[16.5,4.5],[16.5,8.5],[10.5,8.5],[10.5,4.5]]},
     {fx:'sparkle',x:9.5,y:4.5},
-    {text:'The back gate’s latch was undone from inside last night — by Hinata.'},
+    {text:latch?'The back gate’s latch was undone from inside last night — by Hinata.':'The back gate’s latch was undone from inside last night — by someone.'},
+    ...(latch?[]:[{text:'Who undid it? — That’s still a blank.'}]),
     {move:'G',to:[[9.5,4.5],[7.5,3.4]]},
     {text:'Blind Mugi sniffs the vest, wags her tail, and sets off.'},
     {move:'G',to:[[9.5,4.5],[10.5,4.5],[10.5,8.5],[15.5,8.6],[19.5,8.6]],nowait:true},
@@ -106,7 +108,13 @@ defCase('file09',{SCENES:{
     {remove:'D'},{carry:'G',item:'dog'},
     {move:'G',to:[[13,6],[11.5,9],[11.5,11.5],[13.5,13.5]]},
     {clock:'Sat 6:07'},
-    {text:'Gondo put Mugi in his bicycle basket and raced down the hill — over Miharashi Bridge, to the animal hospital across the river.'},
-    {text:'Brought in by: “Gondo.” The dog’s name: left blank. ...And Gondo told no one.'},
-  ],
+    ...(dest?[
+      {text:'Gondo put Mugi in his bicycle basket and raced down the hill — over Miharashi Bridge, to the animal hospital across the river.'},
+      {text:'Brought in by: “Gondo.” The dog’s name: left blank. ...And Gondo told no one.'},
+    ]:[
+      {text:'Gondo put Mugi in his bicycle basket and raced down the hill.'},
+      {text:'Where did he take her? — That’s still a blank, too.'},
+    ]),
+    ...(latch&&dest?[]:[{text:'Fill in the blanks with evidence. Then — this will be the truth.'}]),
+  ];},
 }});
