@@ -30,7 +30,7 @@ defCase('file07',{
     say('Takizawa','Start with gondola 7. And keep an eye on that clock in the top right.');
   },
   hint0:'Gondola 7 first. Then ask Mori, on the platform, about when the wheel stopped. The kidnapper’s calls were recorded in the meeting room of the office building.',
-  finalIntro:'Kaji, the wheel operator... huh. Back up every claim in this deduction with evidence. Do that — and we’ll see where Minato is, too.',
+  finalIntro:'Kaji, the wheel operator... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim — and we’ll see where Minato is, too.',
   goTak:'Report to Takizawa. ...There’s no time before five.',
   // Once the truth is proven, find Minato before the interrogation (used by talkTakizawa in common.js)
   provenTalk(){

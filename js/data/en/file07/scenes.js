@@ -77,7 +77,8 @@ defCase('file07',{SCENES:{
     {text:'Gondola 7 went round again empty from the start. Minato is with someone he trusts.'},
     {text:'But — when Mr. Asakura got off, was the bag really not under the seat?'},
   ],
-  h4:()=>[
+  // Claims 1 (where the wheel was stopped) and 2 (when the calls were made) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), booth=slotWord(h,0), brk=slotWord(h,1); return [
     {title:'Deduction ④',sub:'The Kaji Theory'},
     {map:'wheelS'},{clock:'13:40'},
     {spawn:'M',x:5.6,y:9.8,label:'Minato',dir:'right',small:true},
@@ -89,7 +90,8 @@ defCase('file07',{SCENES:{
     {move:'G',to:[[12.5,7.2]]},
     {clock:'14:02'},
     {fx:'sparkle',x:12.5,y:6.4},
-    {text:'14:02. On his break, Kaji uses the public phone beside the platform, and a prize voice changer, to demand the ransom.'},
+    {text:brk?'14:02. On his break, Kaji uses the public phone beside the platform, and a prize voice changer, to demand the ransom.':'14:02. Kaji uses the public phone beside the platform, and a prize voice changer, to demand the ransom.'},
+    ...(brk?[]:[{text:'Kaji has a post to keep. How could he make a call at that hour? — That’s still a blank.'}]),
     {clock:'15:32'},
     {fx:'sparkle',x:12.5,y:6.4},
     {text:'15:32. A second call sets out the handover.'},
@@ -117,7 +119,8 @@ defCase('file07',{SCENES:{
     {clock:'16:14'},
     {move:'G',to:[[6.6,6.3]]},
     {fx:'hit',x:6.2,y:5.8},
-    {text:'16:14. As gondola 7 slips behind the billboard, Kaji stops the wheel from the control booth, and flips the red lamp to HIGH WIND STOP by hand.'},
+    {text:booth?'16:14. As gondola 7 slips behind the billboard, Kaji stops the wheel from the control booth, and flips the red lamp to HIGH WIND STOP by hand.':'16:14. As gondola 7 slips behind the billboard, Kaji stops the wheel, and flips the red lamp to HIGH WIND STOP by hand.'},
+    ...(booth?[]:[{text:'Where did Kaji stop the wheel from? — That’s still a blank, too.'}]),
     {spawn:'M',x:13.8,y:3.4,label:'Minato',dir:'right',small:true,carry:'bag'},
     {text:'Minato reaches his thin arm out through the gap in the window and undoes the outside latch. Hugging the bag, he steps onto the machine house roof.'},
     {move:'M',to:[[14.6,2.9],[16.9,2.5]]},
@@ -130,6 +133,6 @@ defCase('file07',{SCENES:{
     {clock:'16:27'},{prop:'gondola',x:10,y:5.5},
     {text:'16:27. Gondola 7 comes back down, empty.'},
     {text:'Five o’clock. The time of the birthday ride Mr. Asakura booked two weeks ago — and cancelled.'},
-    {text:'If every claim is backed by evidence — this is the truth.'},
-  ],
+    {text:booth&&brk?'If every claim is backed by evidence — this is the truth.':'Fill in the blanks with evidence. Then — this will be the truth.'},
+  ];},
 }});
