@@ -64,7 +64,8 @@ defCase('file05',{SCENES:{
     {remove:'G'},
     {text:'Gen-san has a motive, the keys, and knows where the capsule was. But — was he really in the schoolyard at nine last night?'},
   ],
-  h4:()=>[
+  // Claims 3 (a graduate from twenty-five years ago) and 5 (the red clay on her boots) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), grad=slotWord(h,2), clay=slotWord(h,4); return [
     {title:'Deduction 4',sub:'Shirakawa Did It'},
     {map:'school'},{clock:'2 weeks ago'},
     {spawn:'T',x:15.5,y:7.5,label:'Teacher Shirakawa',dir:'up'},
@@ -72,6 +73,7 @@ defCase('file05',{SCENES:{
     {fx:'sparkle',x:15,y:3},
     {text:'After school, two weeks ago. Shirakawa placed a small speaker deep inside the music room piano.'},
     {text:'The timer: 21:00, every night. The track: “Furusato,” from the graduation ceremony twenty-five years ago.'},
+    {text:grad?'Shirakawa, too, was one of the graduates who buried the capsule under that cherry tree twenty-five years ago.':'How is Shirakawa tied to the capsule from twenty-five years ago? — That’s still a blank.'},
     {remove:'T'},
     {map:'schoolyard'},{clock:'20:58'},
     {spawn:'G',x:3.5,y:9.3,label:'Caretaker Genda',dir:'up'},
@@ -93,11 +95,12 @@ defCase('file05',{SCENES:{
     {move:'T',to:[[16.5,8.5],[9.5,10.5],[9.5,13.6]]},
     {remove:'T'},
     {text:'There was no time left to fill in the hole.'},
+    {text:clay?'Caked in the treads of her boots was red clay — found nowhere but around the stump.':'And what was left on Shirakawa’s boots from the digging? — That’s still a blank, too.'},
     {clock:'21:40'},
     {spawn:'G',x:9.5,y:3.3,label:'Caretaker Genda',dir:'down'},
     {move:'G',to:[[9.5,8.5],[3.5,8.5],[3.5,9.3]]},
     {remove:'G'},
     {text:'21:40. His rounds finished, Gen-san returns home.'},
-    {text:'If every claim is backed by evidence — this is the truth.'},
-  ],
+    {text:grad&&clay?'If every claim is backed by evidence — this is the truth.':'Fill in the blanks with evidence. Then — this will be the truth.'},
+  ];},
 }});

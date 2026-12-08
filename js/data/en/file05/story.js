@@ -28,7 +28,7 @@ defCase('file05',{
   },
   hint0:'Start with that empty hole. And there’s a kid who knows all about the Seven Mysteries, I hear. Yota, was it.',
   provenLine:'...Good work. Let’s ask Ms. Shirakawa to come down to the station.',
-  finalIntro:'Ms. Shirakawa, the homeroom teacher... huh. Back up every claim in this deduction with evidence. Do that, and we interrogate.',
+  finalIntro:'Ms. Shirakawa, the homeroom teacher... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim, and we interrogate.',
 
   suspect:'Shirakawa',
   interroBand:{title:'That Day, Evening',sub:'Prefectural Police HQ · Interrogation Room'},
