@@ -68,7 +68,11 @@ function renderFiles(){
     // 解決済みの事件は、いちばんよい判（名推理／解決済／辛勝）を札に出す
     const rk=st==='solved'?fileRank(f.id):null;
     if(rk) b.classList.add('rk-'+rk);
-    b.innerHTML=`<span class="no">${f.no}</span><span class="tt">${isOpen(f)?f.title:L.unknown}</span><span class="badge">${rk?L.rankBadge[rk]:FSTATUS[st]}</span>`;
+    // FILE.10 は、気になる物証の数を札に出す。9つそろうまで題名は伏せる
+    if(f.curio){b.classList.add('curio'); if(allCurios()) b.classList.add('all');}
+    const tt=f.curio?(allCurios()?f.title:L.unknown):isOpen(f)?f.title:L.unknown;
+    const badge=f.curio?`${curioCount()} / ${curioCases().length}`:rk?L.rankBadge[rk]:FSTATUS[st];
+    b.innerHTML=`<span class="no">${f.no}</span><span class="tt">${tt}</span><span class="badge">${badge}</span>`;
     b.onclick=e=>{
       e.stopPropagation(); if(FS.busy) return;
       if(FS.sel!==i) AU.sfx('blip',520);
@@ -79,7 +83,16 @@ function renderFiles(){
 
   const f=FILES[FS.sel], st=fileStatus(f), el=$('#fdetail');
   el.className=st;
-  if(!f.ready){
+  if(f.curio){
+    // FILE.10：9つの事件の気になる物証を、見つけたものは名前で、まだのものは「？」の影で並べる
+    const all=allCurios();
+    el.classList.add('curio');
+    el.innerHTML=`<div class="fd-no">${f.no}</div><h2>${all?f.title:L.unknown}</h2>
+      <p class="fd-lead">${all?L.curioFileAll:L.curioFileLead}</p>
+      <div class="cgrid">${curioCases().map(id=>{const g=curioFound(id), c=FILES.find(x=>x.id===id);
+        return `<div class="cslot ${g?'on':''}"><span class="cno">${c.no}</span><span class="cname">${g?CASES[id].CURIO.name:'？'}</span></div>`;}).join('')}</div>
+      <div class="fd-stat">${L.curioCountLabel}<b>${curioCount()} / ${curioCases().length}</b></div>`;
+  }else if(!f.ready){
     el.innerHTML=`<div class="fd-no">${f.no}</div><h2>${L.lockedTitle}</h2>
       <p class="fd-lead">${L.lockedLead}</p>`;
   }else if(st==='sealed'){
@@ -95,6 +108,7 @@ function renderFiles(){
       <div class="fd-stat">${L.statusLabel}<b>${FSTATUS[st]}</b></div>
       ${d?`<div class="fd-save">${L.lastSave}${saveSummary(f,d)}</div>`:''}
       ${rk?`<div class="fd-save">${best==null?L.bestPensNone(penBorder(f.id)):L.bestPens(best,penBorder(f.id))}</div>`:''}
+      ${rk&&CASES[f.id].CURIO?`<div class="fd-save fd-curio ${curioFound(f.id)?'on':''}">${L.curioLine(curioFound(f.id)?CASES[f.id].CURIO.name:null)}</div>`:''}
       <div class="fd-acts"></div>
       ${d?`<div class="fd-note">${L.restartNote}</div>`:''}`;
     // 判が紙に当たる瞬間（css の stampFirst：0.6秒待って 0.55秒の 60% の時点）に、音と揺れを合わせる

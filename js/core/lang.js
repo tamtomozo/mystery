@@ -32,4 +32,6 @@ function loadCaseData(ids){
     if(LANG==='ja'||p==='maps') tag(`js/data/${id}/${p}.js`);
     if(LANG==='en') tag(`js/data/en/${id}/${p}.js`);
   }
+  // 気になる物証（全事件の分を1つのファイルに。js/game/curio.js）
+  tag(LANG==='ja'?'js/data/curios.js':'js/data/en/curios.js');
 }

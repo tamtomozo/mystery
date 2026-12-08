@@ -78,6 +78,19 @@
   padding:.05em .6em;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
 .fcard.progress .badge{border-color:var(--gold);color:var(--gold)}
 .fcard.solved .badge{border-color:var(--red);color:var(--red)}
+/* FILE.10（気になる物証）：9つそろうまでは影のまま */
+.fcard.curio{border-left-style:dashed;border-left-color:#77726a}
+.fcard.curio .no,.fcard.curio .tt{color:#77726a}
+.fcard.curio.all{border-left-style:solid;border-left-color:var(--gold)}
+.fcard.curio.all .no{color:var(--gold)} .fcard.curio.all .tt{color:var(--text)}
+#fdetail.curio{background:rgba(18,19,23,.94);border-color:#4a4740}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw;margin:0 0 1.2em}
+.cslot{display:flex;flex-direction:column;gap:.15em;padding:.5em .7em;border:1px dashed #4a4740;border-radius:5px;color:#6d6963;min-width:0}
+.cslot .cno{font-size:clamp(9px,1.3cqw,11px);letter-spacing:.2em}
+.cslot .cname{font-size:clamp(11px,1.7cqw,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cslot.on{border-style:solid;border-color:rgba(214,176,97,.55);color:var(--text)}
+.cslot.on .cno{color:var(--gold)}
+.fd-curio{color:#77726a} .fd-curio.on{color:#c9c1b2}
 /* いちばんよい判：名推理は金、辛勝は灰 */
 .fcard.rk-gold .badge{border-color:var(--gold);color:var(--gold);font-weight:700}
 .fcard.rk-hard .badge{border-color:#77726a;color:#9c968a}

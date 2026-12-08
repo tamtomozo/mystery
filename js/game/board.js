@@ -4,7 +4,7 @@
 /* =========================================================
    捜査ボード（推理の検証）
    ========================================================= */
-const B={hyp:null,claim:null,ev:null,pick:false,round:0,msg:'',act:null,ret:'explore',slam:null,slots:{},penShown:0};   // penShown：もう描いた赤ペンの本数（増えた分だけ、線を引く動きをする）   // slam：判を押す演出をする推理のID。slots：空欄に選んでいる言葉（推理ID:主張の番号 → 言葉）
+const B={hyp:null,claim:null,ev:null,pick:false,round:0,msg:'',act:null,ret:'explore',slam:null,slots:{},penShown:0,curio:false};   // curio：気になる物証のカードを選んでいる   // penShown：もう描いた赤ペンの本数（増えた分だけ、線を引く動きをする）   // slam：判を押す演出をする推理のID。slots：空欄に選んでいる言葉（推理ID:主張の番号 → 言葉）
 
 /* 穴あきの主張（主張のデータの slot:{choices,answer}）
    主張の文の {} が空欄。プレイヤーが候補から言葉を選び、その言葉ごと物証と突き合わせる。
@@ -116,8 +116,12 @@ function renderBoard(){
   }
   renderPens();
   $('#evnum').textContent=`${S.ev.length}/${EV_TOTAL}`;
-  $('#evgrid').innerHTML=S.ev.length?S.ev.map(id=>`<button class="evc ${B.ev===id?'sel':''} ${S.seenEv.has(id)?'':'new'}" data-e="${id}"><span class="k">${EV[id].k}</span><span>${EV[id].name}</span></button>`).join(''):`<p class="empty">${L.b.noEv}</p>`;
-  $('#evdetail').innerHTML=B.ev?`<b>${EV[B.ev].name}</b><br>${EV[B.ev].desc}`:`<span class="muted">${L.b.evHint}</span>`;
+  // 気になる物証は、物証の最後に「？」のカードで並べる（取調べで物証を選ぶときは出さない。数にも入れない）
+  const cu=!B.pick&&curioOnBoard()?CASE.CURIO:null; if(!cu) B.curio=false;
+  $('#evgrid').innerHTML=S.ev.length||cu?S.ev.map(id=>`<button class="evc ${B.ev===id?'sel':''} ${S.seenEv.has(id)?'':'new'}" data-e="${id}"><span class="k">${EV[id].k}</span><span>${EV[id].name}</span></button>`).join('')
+    +(cu?`<button class="evc curio ${B.curio?'sel':''}" data-curio><span class="k">？</span><span>${cu.name}</span></button>`:''):`<p class="empty">${L.b.noEv}</p>`;
+  $('#evdetail').innerHTML=B.curio?`<b>${cu.name}</b><br>${cu.desc}<br><span class="muted">${L.b.curioNote}</span>`
+    :B.ev?`<b>${EV[B.ev].name}</b><br>${EV[B.ev].desc}`:`<span class="muted">${L.b.evHint}</span>`;
   let msg=B.msg;
   if(!msg&&!B.pick){
     if(needSlot()) msg=`<span class="muted">${L.b.pickSlot}</span>`;
@@ -189,10 +193,12 @@ function doPresent(){
   renderBoard();
 }
 $('#board').addEventListener('click',e=>{
-  const t=e.target.closest('[data-s],[data-h],[data-c],[data-e],[data-present],[data-act],[data-replay],#bclose');
+  const t=e.target.closest('[data-curio],[data-s],[data-h],[data-c],[data-e],[data-present],[data-act],[data-replay],#bclose');
   if(!t) return;
   if(t.id==='bclose'){closeBoard(true); return;}
   if(t.dataset.h||t.dataset.c!=null||t.dataset.e||t.dataset.s) AU.sfx('inspect');
+  if(t.hasAttribute('data-curio')){AU.sfx('inspect'); B.curio=true; B.ev=null; renderBoard(); return;}
+  if(t.dataset.e) B.curio=false;
   if(t.dataset.s){const h=HYPS.find(x=>x.id===B.hyp); B.slots[slotKey(h,B.claim)]=t.dataset.s; B.msg=''; renderBoard(); return;}
   if(t.dataset.h){B.hyp=t.dataset.h; B.claim=null; B.msg=''; renderBoard(); return;}
   if(t.dataset.c!=null){

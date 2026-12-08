@@ -52,7 +52,7 @@ function interactAt(x,y){
   const h=hotspotAt(x,y), n=npcAt(x,y);
   if(h||n) AU.sfx('inspect');
   if(n){n.dir=dirName(P.x-n.x,P.y-n.y); n.talk();}
-  else if(h) h.act();
+  else if(h){const c=curioAt(x,y); if(c) findCurio(c); else h.act();}   // 気になる物証の隠し場所なら、もとの台詞の代わりに（js/game/curio.js）
   if(dq.length) startDialog();
 }
 function keyInteract(){

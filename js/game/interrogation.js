@@ -69,7 +69,7 @@ function showEnding(){
   e.innerHTML=`<div class="einner">
     <h2>${L.solvedHead(f.no,f.title)}</h2>
     ${secs.map(s=>`<section class="esec">${s}</section>`).join('')}
-    <section class="esec erec"><h3>${L.record}</h3>${L.collected(S.ev.length,EV_TOTAL)}<br>${L.penRecord(pens(),L.rank[rankOf(CASE.id,pens())])}</section>
+    <section class="esec erec"><h3>${L.record}</h3>${L.collected(S.ev.length,EV_TOTAL)}<br>${L.penRecord(pens(),L.rank[rankOf(CASE.id,pens())])}${CASE.CURIO?`<br>${curioFound(CASE.id)?L.curioRec(CASE.CURIO.name):L.curioRecNone}`:''}</section>
     <div class="enext">${L.endNext}</div>
   </div><div class="pro-tap">▼</div>`;
   END.parts=[...e.querySelectorAll('.einner>*')]; END.step=0; END.at=0;
