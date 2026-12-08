@@ -42,7 +42,7 @@ function onPick(id){
     const ng=CASE.interroNg;
     say(CASE.suspect,ng[(Math.random()*ng.length)|0]); AU.sfx('wrong');
     say(L.okochi,L.whisper);
-    sys(missPen());   // 赤ペンが1本入る（次に物証を選ぶとき、ボードの見出しの横に線が引かれる）
+    const pn=missPen(); if(pn) sys(pn);   // 赤ペンが1本入る（次に物証を選ぶとき、ボードの見出しの横に線が引かれる）。決まりの説明は初めてのときだけ
     run(()=>round(i));
   }
   startDialog();

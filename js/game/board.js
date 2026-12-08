@@ -145,11 +145,12 @@ function renderPens(){
   el.title=L.b.penTitle;
   B.penShown=n;
 }
-// 外したとき：赤ペンを1本足す。その事件で初めてなら、赤ペンの決まりを1行で知らせる文を返す
+// 外したとき：赤ペンを1本足す。その事件で初めてなら、赤ペンの決まりを知らせる文を返す（2本目からは文を出さず、線だけ）
 function missPen(){
   addPen(); saveGame();
-  return pens()===1?L.b.penFirst:L.b.penAdd;
+  return pens()===1?L.b.penFirst:'';
 }
+const penNote=t=>t?`<br><span class="penc">${t}</span>`:'';
 const addPen=()=>{S.flags.pens=pens()+1;};
 // 推理が確定／否定された瞬間：判が降ってきて、ぽん！と押される
 // （css の .stamp.slam：0.25秒待って 0.55秒で押す。紙に当たるのは 60% の時点 ≒ 0.58秒。音と揺れをそこに合わせる）
@@ -165,7 +166,7 @@ function doPresent(){
   // 空欄の言葉が違うと、物証が合っていても裏付けにならない
   const w=c.slot&&B.slots[slotKey(h,B.claim)];
   if(c.slot&&c.ev.includes(B.ev)&&w!==c.slot.answer){
-    B.msg=`<span class="muted">${L.b.slotMiss(w)}</span><br><span class="penc">${missPen()}</span>`;
+    B.msg=`<span class="muted">${L.b.slotMiss(w)}</span>${penNote(missPen())}`;
     AU.sfx('wrong'); renderBoard(); return;
   }
   if(c.ev.includes(B.ev)){
@@ -187,7 +188,7 @@ function doPresent(){
     }
   }else{
     const ng=L.b.miss;
-    B.msg=`<span class="muted">${ng[(Math.random()*ng.length)|0]}</span><br><span class="penc">${missPen()}</span>`;
+    B.msg=`<span class="muted">${ng[(Math.random()*ng.length)|0]}</span>${penNote(missPen())}`;
     AU.sfx('wrong');
   }
   renderBoard();

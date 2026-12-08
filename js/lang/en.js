@@ -148,7 +148,6 @@ const L={
     pens:n=>`Red marks ${n}`,
     penTitle:'Your misses. The fewer, the better your stamp when you solve the case.',
     penFirst:'A red mark goes in your case notes. Every miss adds one. The fewer you have, the better your stamp when you solve the case.',
-    penAdd:'Red mark +1',
     curioNote:'It doesn’t connect to any deduction. ...But something about it bothers you.',
     pickSlot:'Choose a word for the blank, then cross-check it against the evidence.',
     slotMiss:w=>`...“${w}” doesn’t fit this evidence. Rethink the word for the blank.`,
