@@ -9,7 +9,7 @@
    hint: when replaying a solved case, Takizawa drops this hint about the hiding place (talkTakizawa in js/data/common.js).
    ========================================================= */
 defCase('file01',{CURIO:{map:'study',x:2,y:1,
-  hint:'By the way, rookie. Mori said there was some odd scrap of paper tucked in the business-book shelf here. ...Probably nothing to do with the case.',
+  hint:'By the way, rookie. There was some odd scrap of paper tucked in the business-book shelf here. ...Probably nothing to do with the case.',
   name:'Old Newspaper Clipping',
   desc:'Tucked between the business books: a local newspaper clipping from twenty years ago. “Lost child found on a rainy night — by an off-duty detective.” The child in the photo holds a red umbrella, but the face is lost in a crease.',
   find(){
@@ -33,7 +33,7 @@ defCase('file02',{CURIO:{map:'gallery',x:18,y:12,
   }}});
 
 defCase('file03',{CURIO:{map:'office',x:5,y:7,
-  hint:'By the way, rookie. Someone was messing around near your desk this morning. ...Could be I saw wrong.',
+  hint:'By the way, rookie. Have you opened your desk drawer yet today? ...Nothing to do with the case, mind you.',
   name:'Envelope With No Sender',
   desc:'An envelope that turned up in your desk drawer. Inside, one old photo: in front of a police box on a rainy night, a child with a red umbrella clutches the hem of someone’s coat. On the back, in neat handwriting: “Do you remember?”',
   find(){
