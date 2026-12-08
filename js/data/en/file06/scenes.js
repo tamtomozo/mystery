@@ -59,7 +59,8 @@ defCase('file06',{SCENES:{
     {text:'Akari knows projection gear; she knows her way around a machine room. She throws the main breaker and shuts everyone in until morning.'},
     {text:'But — was Akari really in the machine room when the power went?'},
   ],
-  h4:()=>[
+  // Claims 3 (the exit lock) and 5 (the can hiding the crank) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), lock=slotWord(h,2), can=slotWord(h,4); return [
     {title:'Deduction ④',sub:'The Goda Theory'},
     {map:'lobby'},{clock:'20:40'},
     {spawn:'G',x:10.5,y:12.5,label:'Goda (Projectionist)',dir:'down'},
@@ -68,7 +69,8 @@ defCase('file06',{SCENES:{
     {move:'G',to:[[10.5,9.5],[12.5,8.5],[16.5,8.5],[16.5,4.5],[17.5,3.5]]},
     {carry:'G',item:null},
     {fx:'sparkle',x:18.5,y:2.5},
-    {text:'He jams it into a “SCREENED” can on the projection room shelf.'},
+    {text:can?'He jams it into a “SCREENED” can on the projection room shelf.':'He jams it into one of the film cans on the projection room shelf.'},
+    ...(can?[]:[{text:'Which can was it? — That’s still a blank.'}]),
     {clock:'21:00'},
     {text:'21:00. The last screening begins.'},
     {clock:'22:10'},
@@ -82,7 +84,8 @@ defCase('file06',{SCENES:{
     {spawn:'G',x:10.5,y:13.5,label:'Goda (Projectionist)',dir:'up'},
     {move:'G',to:[[10.5,12.5],[18.5,12.5],[18.5,3.5]]},
     {fx:'lock',x:19,y:3.5},
-    {text:'Along the dark edge of the auditorium, he winds his own bicycle lock around the emergency exit’s push bar.'},
+    {text:lock?'Along the dark edge of the auditorium, he winds his own bicycle lock around the emergency exit’s push bar.':'Along the dark edge of the auditorium, he winds a red cable lock around the emergency exit’s push bar.'},
+    ...(lock?[]:[{text:'What did he normally use that lock for? — That’s still a blank, too.'}]),
     {move:'G',to:[[18.5,6.5],[2.5,6.5],[2.5,4.5],[2.4,1.6]]},
     {clock:'22:25'},
     {fx:'hit',x:1.5,y:1.5},
@@ -92,6 +95,6 @@ defCase('file06',{SCENES:{
     {move:'G',to:[[2.5,4.5],[2.5,6.5],[9.5,6.5]]},
     {text:'At dawn, he’ll restore the power and run the 16mm. Yaeko will still be in her seat.'},
     {text:'He’ll show Yaeko the film Minoru left behind. ...Until then, no one leaves.'},
-    {text:'If every claim is backed by evidence — this is the truth.'},
-  ],
+    {text:lock&&can?'If every claim is backed by evidence — this is the truth.':'Fill in the blanks with evidence. Then — this will be the truth.'},
+  ];},
 }});

@@ -29,7 +29,7 @@ defCase('file06',{
     say('Takizawa','Go see what’s happened to the exits. The lobby is through the doors at the back of the auditorium.');
   },
   hint0:'Start with the exits. The fire shutter in the lobby, and the emergency exit on the right of the auditorium. And I’d like to know about those people who were against the closing. Try the kiosk in the lobby.',
-  finalIntro:'Goda, the projectionist... huh. Back up every claim in this deduction with evidence. Do that — and we might see a way out of here, too.',
+  finalIntro:'Goda, the projectionist... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim — and we might see a way out of here, too.',
   goTak:'Report to Takizawa. ...First, we have to get out of here.',
   // Once the truth is proven, get out before the interrogation (used by talkTakizawa in common.js)
   provenTalk(){
