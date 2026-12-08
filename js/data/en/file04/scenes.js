@@ -70,7 +70,8 @@ defCase('file04',{SCENES:{
     {remove:'M'},
     {text:'Letter #3 does look just like Miyauchi’s writing. But — doesn’t it look a little too much like it?'},
   ],
-  h4:()=>[
+  // Claims 3 (what he calls Juho) and 4 (the room with the light table) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), call=slotWord(h,2), room=slotWord(h,3); return [
     {title:'Deduction 4',sub:'Takanashi Did It'},
     {map:'dojo'},{clock:'2 weeks ago'},
     {spawn:'J',x:10.5,y:2.5,label:'Juho',dir:'down'},
@@ -84,7 +85,8 @@ defCase('file04',{SCENES:{
     {spawn:'T',x:4.5,y:5.5,label:'Takanashi, Senior',dir:'up'},
     {move:'T',to:[[4.5,3],[2.5,2.3]]},
     {fx:'sparkle',x:1.9,y:1.5},
-    {text:'20:30 last night. He switches on the light table in the master’s room. From Miyauchi’s works in the newsletter, he picks only the characters he needs and outlines them in pencil.'},
+    {text:room?'20:30 last night. He switches on the light table in the master’s room. From Miyauchi’s works in the newsletter, he picks only the characters he needs and outlines them in pencil.':'20:30 last night. He switches on a light table. From Miyauchi’s works in the newsletter, he picks only the characters he needs and outlines them in pencil.'},
+    ...(room?[]:[{text:'Which room was that light table in? — That’s still a blank.'}]),
     {text:'社, 中, 展, 日, 前, 筆, 折 — one by one, he traces the gathered characters with a brush.'},
     {carry:'T',item:'letter'},
     {move:'T',to:[[4.5,3],[4.5,5.5],[10.5,5.5],[10.5,2.4]]},
@@ -106,6 +108,7 @@ defCase('file04',{SCENES:{
     {move:'T',to:[[2.5,3.3]]},
     {remove:'T'},
     {move:'K',to:[[14.5,11.5]]},
-    {text:'If every claim is backed by evidence — this is the truth.'},
-  ],
+    {text:call?'Letters #1 and #2 were both disguised as a child’s writing. But in #2 he began to write what he always calls Juho — “Sensei’s” — and blotted it out in ink.':'What was written under the blot in Letter #2? — That’s still a blank, too.'},
+    {text:call&&room?'If every claim is backed by evidence — this is the truth.':'Fill in the blanks with evidence. Then — this will be the truth.'},
+  ];},
 }});

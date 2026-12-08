@@ -27,7 +27,7 @@ defCase('file04',{
   },
   hint0:'Start with the letters themselves. Ms. Chizuru’s story, and the letters laid out on the desk. Then the paper they were written on.',
   provenLine:'...Good work. Let’s ask Mr. Takanashi to come down to the station.',
-  finalIntro:'Senior instructor Takanashi... huh. Back up every claim in this deduction with evidence. Do that, and we interrogate.',
+  finalIntro:'Senior instructor Takanashi... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim, and we interrogate.',
   phaseGuide:{1:()=>guideAlley()},
 
   suspect:'Takanashi',

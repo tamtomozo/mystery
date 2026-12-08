@@ -30,12 +30,13 @@ defCase('file04',{HYPS:[
      {t:'Miyauchi wrote Letter #3 with her own hand',truth:false,ev:['overlay'],why:'Every character in Letter #3 matches her printed works to the hair. Real handwriting always wobbles. It’s a traced forgery!'},
    ]},
   {id:'h4',no:'4',title:'Takanashi Did It',requires:['order','infrared','callname','tracing','notebook'],final:true,
-   summary:'Senior instructor Takanashi became convinced Juho had chosen Miyauchi as successor. To stop the announcement, he wrote threats disguised as a child’s writing. Letter #3 he traced on the light table in the master’s room from Miyauchi’s printed works, to turn suspicion on her. At 21:00 last night he snapped Juho’s brush, sealed it in the envelope, slipped out the back door and put it in the mailbox.',
+   // Claims 3 and 4 have blanks ({} — see slot in js/game/board.js). {2} {3} in the summary stay blank until that claim is supported
+   summary:'Senior instructor Takanashi became convinced Juho had chosen Miyauchi as successor. To stop the announcement, he wrote threats disguised as a child’s writing (in Letter #2 he began to write his usual name for Juho, “{2},” and blotted it out). Letter #3 he traced on the light table in the {3} from Miyauchi’s printed works, to turn suspicion on her. At 21:00 last night he snapped Juho’s brush, sealed it in the envelope, slipped out the back door and put it in the mailbox.',
    claims:[
      {t:'The writer is an expert who broke the writing on purpose',truth:true,ev:['line'],why:'The entries and sweeps are the line of someone with twenty years or more at the brush.'},
      {t:'The writer learned the stroke order of thirty years ago',truth:true,ev:['order'],why:'The 必 in Letter #1 follows the order Juho taught until thirty years ago. Only Takanashi has been there that long.'},
-     {t:'The writer calls Juho plain “Sensei”',truth:true,ev:['infrared','callname'],why:'Under the blot in Letter #2: “Sensei’s.” Only Takanashi calls him that.'},
-     {t:'Letter #3 was traced from Miyauchi’s works on the master’s light table',truth:true,ev:['tracing','overlay'],why:'The light table’s drawer held a newsletter with pencil outlines around exactly the characters in Letter #3.'},
+     {t:'The writer calls Juho plain “{}”',slot:{choices:['Juho-sensei','Sensei','Mr. Kiryu'],answer:'Sensei'},truth:true,ev:['infrared','callname'],why:'Under the blot in Letter #2: “Sensei’s.” Only Takanashi calls him that.'},
+     {t:'Letter #3 was traced from Miyauchi’s works on the light table in the {}',slot:{choices:['practice hall','entrance hall','master’s room'],answer:'master’s room'},truth:true,ev:['tracing','overlay'],why:'The light table’s drawer held a newsletter with pencil outlines around exactly the characters in Letter #3.'},
      {t:'Takanashi had a reason to stop the announcement',truth:true,ev:['notebook'],why:'His practice book, in a shaky hand: “The inkstone, to Miyauchi.” He saw his teacher give her the inkstone.'},
    ]},
 ]});
