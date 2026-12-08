@@ -33,14 +33,15 @@ defCase('file08',{HYPS:[
      {t:'Every time a letter came out, the talks with Daito stalled',truth:true,ev:['stall'],why:'All three times, Daito’s head office halted the negotiations.'},
      {t:'Managing Director Kusumi wrote the letters',truth:false,ev:['diff2'],why:'The letter spells “Daito” as “Daytoe,” and writes Kusumi’s own phrase, “cost center,” as “cost sender.” That’s someone who never saw the words, only heard them!'},
    ]},
+  // Claims 3 and 6 have blanks ({} — see slot in js/game/board.js). {2} {5} in the summary stay blank until that claim is supported
   {id:'h4',no:'④',title:'The Tatsumi Theory',requires:['pipeRoom','pipeShop','plan','wheelStop','paper','shihoJo','guardLog','seat','verdigris'],final:true,
-   summary:'The boardroom on the second floor was once the founder’s office. From there, a speaking tube laid in the company’s first days still runs down to the nib workshop out back. A month ago, the chairman opened the boardroom end of the tube, closed for thirty years. On Thursday afternoons, during board meetings, Tatsumi, the workshop’s master, had the grinding wheels shut off and listened to the meetings with his ear to the tube. He wrote down what he heard on test-writing paper and dropped it in the Stationery Herald’s mailbox.',
+   summary:'The boardroom on the second floor was once the founder’s office. From there, a speaking tube laid in the company’s first days still runs down to the nib workshop out back. A month ago, the {5} opened the boardroom end of the tube, closed for thirty years. On Thursday afternoons, during board meetings, Tatsumi, the workshop’s master, had the grinding wheels shut off and listened to the meetings with his ear to the tube. He wrote down what he heard on {2} and dropped it in the Stationery Herald’s mailbox.',
    claims:[
      {t:'The voices of the meeting went straight down the speaking tube to the workshop',truth:true,ev:['pipeRoom','pipeShop','plan'],why:'The 1956 plan says “speaking tube.” One mouth above the boardroom fireplace, one behind the workshop’s tool shelf. Both caps open.'},
      {t:'On Thursday afternoons, during board meetings, the workshop’s grinding wheels were shut off',truth:true,ev:['wheelStop'],why:'A month ago, Tatsumi started saying “Thursday afternoons, we grind by hand.” With the wheels off, he shut himself away behind the tool shelf.'},
-     {t:'The letters were written on the workshop’s test-writing paper',truth:true,ev:['paper'],why:'Ruled white paper for trying out nibs — the same as the letters. The same blue-black ink.'},
+     {t:'The letters were written on {}',slot:{choices:['the secretary’s letter paper','minutes paper','test-writing paper'],answer:'test-writing paper'},truth:true,ev:['paper'],why:'Ruled white paper for trying out nibs — the same as the letters. The same blue-black ink.'},
      {t:'Tatsumi from the nib workshop wrote the letters',truth:true,ev:['shihoJo'],why:'The letter calls the president “little Miss Shiho.” Only Tatsumi calls her that.'},
      {t:'Tatsumi never went into the boardroom',truth:true,ev:['guardLog'],why:'The only way into the main building is past the guard’s window. Tatsumi hasn’t set foot inside in ten years.'},
-     {t:'The chairman opened the cap in the boardroom',truth:true,ev:['verdigris','seat'],why:'Brass rust — verdigris — on the fingertips of the chairman’s white gloves. And a month ago, he moved to the seat at the fireplace end.'},
+     {t:'The {} opened the cap in the boardroom',slot:{choices:['president','managing director','chairman'],answer:'chairman'},truth:true,ev:['verdigris','seat'],why:'Brass rust — verdigris — on the fingertips of the chairman’s white gloves. And a month ago, he moved to the seat at the fireplace end.'},
    ]},
 ]});

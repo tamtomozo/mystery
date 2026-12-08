@@ -32,7 +32,7 @@ defCase('file08',{
     ['Choose','Tap the sentence in the letter that doesn’t match the minutes (or ← → and Enter)'],
   ],'Once you have the minutes, examine the long table in the boardroom.')},
   hint0:'The boardroom first. Check the window and the phone box at the door, too. Noguchi’s bringing the original letters — he’ll be in the stair hall.',
-  finalIntro:'The master of the nib workshop... huh. Back up every claim in this deduction with evidence. Before tonight’s letter goes in the box.',
+  finalIntro:'The master of the nib workshop... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim — before tonight’s letter goes in the box.',
   goTak:'Report to Takizawa. ...There’s no time before seven.',
   // Once the truth is proven, face Tatsumi in the workshop before the interrogation (used by talkTakizawa in common.js)
   provenTalk(){

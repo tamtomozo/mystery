@@ -60,15 +60,22 @@ defCase('file08',{SCENES:{
     {text:'Sure enough, every time a letter appeared in the paper, the talks with Daito stalled.'},
     {text:'But — was the letter writer really someone who sat at that table?'},
   ],
-  h4:()=>[
+  // Claims 3 (the paper of the letters) and 6 (who opened the cap) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), paper=slotWord(h,2), opener=slotWord(h,5); return [
     {title:'Deduction ④',sub:'The Tatsumi Theory'},
     {map:'honkan'},{clock:'A month ago 21:00'},
-    {spawn:'O',x:5.5,y:6.6,label:'Chairman Shuzo',dir:'up'},
-    {move:'O',to:[[5.5,5.6],[9.5,5.6],[9.5,2.3]]},
-    {fx:'sparkle',x:9,y:1.2},
-    {text:'One night a month ago, Chairman Shuzo Narumi took down the frame above the fireplace and opened the brass cap that had been closed for thirty years. The mouth of a speaking tube, laid in the company’s first days.'},
-    {move:'O',to:[[9.6,4]]},
-    {text:'From then on, the chairman gave up his seat by the window and sat at the end nearest the fireplace.'},
+    ...(opener?[
+      {spawn:'O',x:5.5,y:6.6,label:'Chairman Shuzo',dir:'up'},
+      {move:'O',to:[[5.5,5.6],[9.5,5.6],[9.5,2.3]]},
+      {fx:'sparkle',x:9,y:1.2},
+      {text:'One night a month ago, Chairman Shuzo Narumi took down the frame above the fireplace and opened the brass cap that had been closed for thirty years. The mouth of a speaking tube, laid in the company’s first days.'},
+      {move:'O',to:[[9.6,4]]},
+      {text:'From then on, the chairman gave up his seat by the window and sat at the end nearest the fireplace.'},
+    ]:[
+      {fx:'sparkle',x:9,y:1.2},
+      {text:'One night a month ago, someone took down the frame above the fireplace and opened the brass cap that had been closed for thirty years. The mouth of a speaking tube, laid in the company’s first days.'},
+      {text:'Who opened that cap? — That’s still a blank.'},
+    ]),
     {clock:'Thu 14:00'},
     ...f8Meeting(),
     {text:'Thursday, 14:00. The board meeting begins. Through the open mouth of the tube, the voices travel down inside the wall.'},
@@ -80,7 +87,8 @@ defCase('file08',{SCENES:{
     {fx:'sparkle',x:3,y:1.3},
     {text:'Behind the tool shelf, he puts his ear to the mouth of the tube. The meeting upstairs comes pouring down into the silent workshop.'},
     {move:'T',to:[[4.5,2.5],[4.5,4.6],[2.4,5.5]]},
-    {text:'He writes what he heard on the test-writing paper. “Daytoe,” “cost sender” — just as he heard them. And the president, as always, is “little Miss Shiho.”'},
+    {text:paper?'He writes what he heard on the test-writing paper. “Daytoe,” “cost sender” — just as he heard them. And the president, as always, is “little Miss Shiho.”':'He writes what he heard on paper. “Daytoe,” “cost sender” — just as he heard them. And the president, as always, is “little Miss Shiho.”'},
+    ...(paper?[]:[{text:'Where did that paper come from? — That’s still a blank, too.'}]),
     {remove:'R'},
     {clock:'Thu 21:00'},
     {carry:'T',item:'letter'},
@@ -88,6 +96,6 @@ defCase('file08',{SCENES:{
     {remove:'T'},
     {text:'That night, Tatsumi rode his bicycle out the back gate and dropped the letter into the Stationery Herald’s mailbox.'},
     {text:'Tatsumi hasn’t passed the main building’s guard room once in ten years. He was not the one who opened the cap in the boardroom.'},
-    {text:'If every claim can be backed by evidence — this is the truth.'},
-  ],
+    {text:paper&&opener?'If every claim can be backed by evidence — this is the truth.':'Fill in the blanks with evidence. Then — this will be the truth.'},
+  ];},
 }});
