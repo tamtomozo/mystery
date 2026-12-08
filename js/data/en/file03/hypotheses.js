@@ -33,12 +33,13 @@ defCase('file03',{HYPS:[
      {t:'Mori came back from Forensics and ate the pudding',truth:false,ev:['lablog'],why:'From 13:35 to 15:10, Mori was operating the analysis equipment in Forensics on 3F without a break. He never left his seat!'},
    ]},
   {id:'h4',no:'4',title:'Takizawa Did It',requires:['guestcard','report','cup','memo','album'],final:true,
-   summary:'Back from fieldwork without his ID card, Takizawa borrowed a visitor card at reception and entered the division at 13:42. Spotting a pudding in the fridge with an “OKOCHI” sticky note, he set out to settle a 30-year-old grudge — and ate it while writing his report. He wrapped the cup in a torn notebook page and threw it in the trash on the roof.',
+   // Claims 3 and 4 have blanks ({} — see slot in js/game/board.js). {2} {3} in the summary stay blank until that claim is supported
+   summary:'Back from fieldwork without his ID card, Takizawa borrowed a visitor card at reception and entered the division at 13:42. Spotting a pudding in the fridge with an “OKOCHI” sticky note, he set out to settle a 30-year-old grudge — and ate it while writing his {2}. He wrapped the cup in a torn notebook page and threw it in the trash on the {3}.',
    claims:[
      {t:'The pudding vanished between 13:30 and 14:20',truth:true,ev:['mori','komatsu2'],why:'Mori saw the pudding at 13:30, and Komatsu saw the empty box at 14:20.'},
      {t:'The only person to enter the division in that window was Takizawa, on a visitor card',truth:true,ev:['gate','guestcard'],why:'Visitor Card 07 entered at 13:42. The person who borrowed that card at reception at 13:40 was Takizawa.'},
-     {t:'The culprit ate the pudding while writing a report',truth:true,ev:['report'],why:'Takizawa’s report, handed in at 14:10, has a drop of caramel from Miyako’s baked pudding on it.'},
-     {t:'The cup was wrapped in a torn notebook page and thrown away on the roof',truth:true,ev:['memo','cup'],why:'The cup in the rooftop trash was wrapped in a notebook page in Takizawa’s handwriting.'},
+     {t:'The culprit ate the pudding while writing a {}',slot:{choices:['letter of apology','report','notebook entry'],answer:'report'},truth:true,ev:['report'],why:'Takizawa’s report, handed in at 14:10, has a drop of caramel from Miyako’s baked pudding on it.'},
+     {t:'The cup was wrapped in a torn notebook page and thrown away in the {}',slot:{choices:['kitchenette','forensics lab','roof'],answer:'roof'},truth:true,ev:['memo','cup'],why:'The cup in the rooftop trash was wrapped in a notebook page in Takizawa’s handwriting.'},
      {t:'Takizawa had a reason to go after Okochi’s pudding',truth:true,ev:['album'],why:'The yearbook message: “I’ll never forgive you for the dorm pudding. Takizawa.”'},
    ]},
 ]});

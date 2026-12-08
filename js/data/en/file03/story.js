@@ -31,7 +31,7 @@ defCase('file03',{
   },
   hint0:'Start with the box in the fridge and the kitchenette rules. Then, when the pudding was last seen.',
   provenLine:'...Good work. ...I suppose I’m the one sitting in the interrogation room, then.',
-  finalIntro:'...Me, huh. Back up every claim in this deduction with evidence. Do that, and we interrogate. ...Don’t go easy on me, rookie.',
+  finalIntro:'...Me, huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim, and we interrogate. ...Don’t go easy on me, rookie.',
   phaseGuide:{3:()=>guideRoof()},
 
   suspect:'Takizawa',
