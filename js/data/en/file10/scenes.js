@@ -60,10 +60,13 @@ defCase('file10',{SCENES:{
     {text:'The culprit vanished into the rain, over the fence on the sea side.'},
     {text:'But — how did someone from outside unlock the machine room?'},
   ],
-  h4:()=>[
+  // Claims 2 (how far he raised the insurance) and 4 (where the spare key was kept) have blanks. Until they are supported, the scene keeps them hidden too
+  h4:()=>{const h=HYPS.find(x=>x.id==='h4'), ins=slotWord(h,1), key=slotWord(h,3); return [
     {title:'Deduction 4',sub:'The Sakaki Theory'},
     {map:'wheelRS'},{clock:'19:00'},
     {spawn:'S',x:10,y:13.6,label:'Manager Sakaki',dir:'up'},
+    {text:ins?'Exactly one month before the fire, Sakaki had tripled the fire insurance on the machine room.':'Exactly one month before the fire, Sakaki had raised the fire insurance on the machine room.'},
+    ...(ins?[]:[{text:'By how much? — That’s still a blank.'}]),
     {text:'19:00, closing time. That day’s “Late Duty” column had been changed, in the manager’s own hand, from “Kaji” to “None.”'},
     {remove:'S'},
     {clock:'20:40'},
@@ -83,7 +86,9 @@ defCase('file10',{SCENES:{
     {spawn:'S',x:10,y:13.6,label:'Manager Sakaki',dir:'up',carry:'can'},
     {move:'S',to:[[10.6,10],[12.5,8.4],[15,6.8]]},
     {remove:'S'},
-    {text:'20:55. Sakaki opened the machine room door with the spare key from his office. He poured kerosene behind the hydraulic pump at the back and lit it with his anniversary lighter.'},
+    {text:key?'20:55. Sakaki opened the machine room door with the spare key from his office.':'20:55. Sakaki opened the machine room door with the spare key.'},
+    ...(key?[]:[{text:'Where was that key usually kept? — That’s still a blank, too.'}]),
+    {text:'He poured kerosene behind the hydraulic pump at the back and lit it with his anniversary lighter.'},
     {fx:'hit',x:16.2,y:3.6},
     {text:'He never noticed Kaji, up on the inspection platform.'},
     {spawn:'S',x:15,y:6.7,label:'Manager Sakaki',dir:'down'},
@@ -110,6 +115,6 @@ defCase('file10',{SCENES:{
     {clock:'21:20'},
     {text:'21:20. The boy is taken into custody. “I left the kid waiting under the Ferris wheel. Please, go get the kid” — he kept shouting it, and not one adult listened.'},
     {text:'...Except one.'},
-    {text:'If every claim is backed up by evidence — this is the truth.'},
-  ],
+    {text:ins&&key?'If every claim is backed up by evidence — this is the truth.':'Fill in the blanks with evidence. Then — this will be the truth.'},
+  ];},
 }});

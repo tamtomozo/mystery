@@ -38,7 +38,7 @@ defCase('file10',{
     say('Takizawa','There’s time until nine tomorrow morning. ...Rookie. Prove it with evidence.');
   },
   hint0:'Get Noguchi to bring you the old file. The evidence box is on the island desk. Okochi has the statements that settled it back then.',
-  finalIntro:'Sakaki, the manager back then... huh. Back up every claim in this deduction with evidence. Before nine tomorrow morning.',
+  finalIntro:'Sakaki, the manager back then... huh. But the key parts are blank. You pick the words, and fill them in with evidence. Back up every claim — before nine tomorrow morning.',
   provenLine:'...Sakaki, then. He’s an adviser at Shiomi Land now. He’s agreed to come in voluntarily. ...The interrogation room.',
   goTak:'Report to Takizawa.',
 
