@@ -9,6 +9,7 @@
 #dname{position:absolute;top:-.95em;left:2.6cqw;background:var(--gold);color:#1a1408;padding:.05em .9em;border-radius:4px;font-weight:700;font-size:.82em;letter-spacing:.1em}
 #dlg.scene #dname{background:#a8865a}
 #dname:empty{display:none}
+#dtext,#btext{white-space:pre-line}
 #dtext.sys{color:var(--gold)}
 #dtext.letter{color:#f3e9cf;font-style:italic}
 #dnext{position:absolute;right:1.6cqw;bottom:.5cqw;color:var(--gold);animation:blink 1s infinite}

@@ -144,7 +144,7 @@ function positionBubble(){
   const bw=b.offsetWidth, bh=b.offsetHeight, gap=12;
   const ax=a.x*kx, upTop=a.top*ky-bh-gap;
   const above=upTop>sh*0.02;
-  const top=above?upTop:a.bottom*ky+gap;
+  const top=Math.max(6,Math.min(sh-bh-6,above?upTop:a.bottom*ky+gap));
   const left=Math.max(6,Math.min(sw-bw-6,ax-bw/2));
   b.style.left=left+'px'; b.style.top=top+'px';
   b.classList.toggle('below',!above);
@@ -167,15 +167,22 @@ function setEmoAttr(el,emo){
   el.removeAttribute('data-emo');
   if(emo){void el.offsetWidth; el.dataset.emo=emo;}
 }
+// 日本語の会話・ナレーションでは「。」の後ろで自動改行する（文末や閉じ括弧の直前は除く）
+function formatDialogText(text){
+  if(LANG!=='ja'||!text) return text;
+  return text.replace(/。(?![」』）】》\n]|$)[ \u3000]*/g,'。\n');
+}
 // rest：まだ表示していない文字を透明で置いておき、吹き出しの大きさを最初から確定させる
 // 感情つきの台詞は、文字送りの速さを変え、「…」のあとに間を置く（EMO の speed・pause）
 function typeText(el,text,done,rest){
   if(typing) clearInterval(typing.iv);
+  text=formatDialogText(text);
   const emo=talkEmo&&EMO[talkEmo.key];
   let i=0, hold=0; el.textContent=''; if(rest) rest.textContent=text;
   const iv=setInterval(()=>{
     if(hold>0){hold--; return;}
-    i+=1; el.textContent=text.slice(0,i); if(rest) rest.textContent=text.slice(i);
+    i+=1; while(i<text.length&&text[i]==='\n') i+=1;
+    el.textContent=text.slice(0,i); if(rest) rest.textContent=text.slice(i);
     if(blipF&&i%3===1) AU.sfx('blip',blipF);
     if(i>=text.length){finishTyping(); return;}
     // 「……」「...」の終わりで間を置く
