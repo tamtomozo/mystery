@@ -140,6 +140,8 @@ const L={
     pickClaim:'Pick a claim to cross-check it with this evidence.',
     present:name=>`Present “${name}”`,
     think:'Cross-check',
+    thinkWith:name=>`Cross-check with “${name}”`,
+    pickEvShort:'Choose a piece of evidence',
     ok:'✔ Supported', ng:'✖ Contradiction!',
     hypRefuted:(no,title)=>`Deduction ${no}: “${title}” has been refuted.`,
     progressed:'The investigation has moved forward. New places to examine will appear at the scene.',

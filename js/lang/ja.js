@@ -132,6 +132,8 @@ const L={
     pickClaim:'主張を選ぶと、この物証と突き合わせられる。',
     present:name=>`「${name}」をみせる`,
     think:'突き合わせる',
+    thinkWith:name=>`「${name}」と突き合わせる`,
+    pickEvShort:'物証を選んでください',
     ok:'✔ 裏付け', ng:'✖ 矛盾！',
     hypRefuted:(no,title)=>`推理${no}「${title}」は否定された。`,
     progressed:'捜査が進展した。現場に、新たに調べられる場所が現れる。',

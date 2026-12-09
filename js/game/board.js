@@ -110,7 +110,8 @@ function renderBoard(){
          <ul class="claims">${h.claims.map((c,i)=>{const r=cs[i];
            // 空欄つきの主張を選んでいるときは、その下に空欄の候補を並べる
            const ch=c.slot&&!r&&B.claim===i&&!S.review?`<div class="slotch">${c.slot.choices.map(w=>`<button class="btn small slotb ${B.slots[slotKey(h,i)]===w?'sel':''}" data-s="${w}">${w}</button>`).join('')}</div>`:'';
-           return `<li class="claim ${r||''} ${B.claim===i?'sel':''}" data-c="${i}"><span class="mark">${r==='ok'?'✔':r==='ng'?'✖':L.b.unchecked}</span><div><div class="ct">${claimText(h,c,i,r)}</div>${ch}${r?`<div class="why">${c.why}</div>`:''}</div></li>`;}).join('')}</ul>`;
+           const ca=!r&&B.claim===i?claimAct():'';
+           return `<li class="claim ${r||''} ${B.claim===i?'sel':''}" data-c="${i}"><span class="mark">${r==='ok'?'✔':r==='ng'?'✖':L.b.unchecked}</span><div><div class="ct">${claimText(h,c,i,r)}</div>${ch}${ca}${r?`<div class="why">${c.why}</div>`:''}</div></li>`;}).join('')}</ul>`;
       if(slam) slamStamp();
     }
   }
@@ -132,8 +133,15 @@ function renderBoard(){
   let btn='';
   if(B.act) btn=`<button class="btn gold" data-act>${B.act.label}</button>`;
   else if(B.pick&&B.ev) btn=`<button class="btn gold" data-present>${L.b.present(EV[B.ev].name)}</button>`;
-  else if(!B.pick&&B.claim!=null&&B.ev&&!needSlot()) btn=`<button class="btn gold" data-present>${L.b.think}</button>`;
+  else if(!B.pick&&B.claim!=null&&B.ev&&!needSlot()) btn=`<button class="btn gold narrow" data-present>${L.b.think}</button>`;   // 広い画面では主張の中のボタンを使う（css の .narrow）
   $('#bact').innerHTML=btn;
+}
+// 選んでいる主張の中に出す「突き合わせる」ボタン（下の欄まで目を動かさずに押せるように）
+// 物証をまだ選んでいなければ、その場所に案内を薄く出す。空欄の言葉を選ぶまでは何も出さない
+function claimAct(){
+  if(B.pick||B.act||S.review||needSlot()) return '';
+  return B.ev?`<div class="cact"><button class="btn gold" data-present>${L.b.thinkWith(EV[B.ev].name)}</button></div>`
+             :`<div class="cact muted">${L.b.pickEvShort}</div>`;
 }
 // 捜査ボードの見出しの横に、赤ペンの線を本数だけ引く（5本ごとに間をあける。20本を超えた分は数字で）
 function renderPens(){
