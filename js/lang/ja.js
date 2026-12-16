@@ -171,7 +171,6 @@ const L={
   curioCountLabel:'見つけた気になる物証：',
   rankBadge:{gold:'名推理',solved:'解決済',hard:'辛勝'},
   bestPens:(n,b)=>`いちばん少ない赤ペン：${n}本　（名推理は0本、解決は${b}本まで）`,
-  bestPensNone:b=>`赤ペン0本で解けば「名推理」、${b}本までなら「解決」の判`,
   endNext:'クリック / Space で次へ ▼',
   resumeInterro:'―― 取調べを再開する。',
   resumed:'前回の続きから再開します',

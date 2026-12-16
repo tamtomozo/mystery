@@ -179,7 +179,6 @@ const L={
   rank:{gold:'BRILLIANT',solved:'SOLVED',hard:'SCRAPED BY'},
   rankBadge:{gold:'Brilliant',solved:'Solved',hard:'Scraped by'},
   bestPens:(n,b)=>`Fewest red marks: ${n}　(Brilliant: 0, Solved: up to ${b})`,
-  bestPensNone:b=>`Solve it with 0 red marks for “Brilliant,” or up to ${b} for “Solved.”`,
   endNext:'Click / Space to continue ▼',
   resumeInterro:'— The interrogation resumes.',
   resumed:'Resuming where you left off',

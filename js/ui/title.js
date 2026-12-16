@@ -110,7 +110,7 @@ function renderFiles(){
       ${f.curio?cgrid():''}
       <div class="fd-stat">${L.statusLabel}<b>${FSTATUS[st]}</b></div>
       ${d?`<div class="fd-save">${L.lastSave}${saveSummary(f,d)}</div>`:''}
-      ${rk?`<div class="fd-save">${best==null?L.bestPensNone(penBorder(f.id)):L.bestPens(best,penBorder(f.id))}</div>`:''}
+      ${rk&&best!=null?`<div class="fd-save">${L.bestPens(best,penBorder(f.id))}</div>`:''}
       ${rk&&CASES[f.id].CURIO?`<div class="fd-save fd-curio ${curioFound(f.id)?'on':''}">${L.curioLine(curioFound(f.id)?CASES[f.id].CURIO.name:null)}</div>`:''}
       <div class="fd-acts"></div>
       ${d?`<div class="fd-note">${L.restartNote}</div>`:''}`;
