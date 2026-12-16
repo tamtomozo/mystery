@@ -170,7 +170,6 @@ const L={
   curioFileLead:'9つの事件の現場に、ひとつずつ、本筋とは関係のない「気になる物証」が残されている。すべて見つけたとき、この事件ファイルが開く。',
   curioCountLabel:'見つけた気になる物証：',
   rankBadge:{gold:'名推理',solved:'解決済',hard:'辛勝'},
-  bestPens:(n,b)=>`いちばん少ない赤ペン：${n}本　（名推理は0本、解決は${b}本まで）`,
   endNext:'クリック / Space で次へ ▼',
   resumeInterro:'―― 取調べを再開する。',
   resumed:'前回の続きから再開します',

@@ -178,7 +178,6 @@ const L={
   curioCountLabel:'Curious evidence found: ',
   rank:{gold:'BRILLIANT',solved:'SOLVED',hard:'SCRAPED BY'},
   rankBadge:{gold:'Brilliant',solved:'Solved',hard:'Scraped by'},
-  bestPens:(n,b)=>`Fewest red marks: ${n}　(Brilliant: 0, Solved: up to ${b})`,
   endNext:'Click / Space to continue ▼',
   resumeInterro:'— The interrogation resumes.',
   resumed:'Resuming where you left off',

@@ -103,14 +103,13 @@ function renderFiles(){
   }else{
     const d=f.save&&f.save();
     const slam=FS.firstSolved===f.id; FS.firstSolved=null;
-    const rk=isCleared(f.id)&&fileRank(f.id), best=bestPens(f.id);
+    const rk=isCleared(f.id)&&fileRank(f.id);
     el.innerHTML=`${rk?`<div class="fstamp ${rk}${slam?' slam':''}">${L.rank[rk]}</div>`:''}
       <div class="fd-no">${f.no}</div><h2>${f.title}</h2>
       <p class="fd-lead">${f.lead}</p>
       ${f.curio?cgrid():''}
       <div class="fd-stat">${L.statusLabel}<b>${FSTATUS[st]}</b></div>
       ${d?`<div class="fd-save">${L.lastSave}${saveSummary(f,d)}</div>`:''}
-      ${rk&&best!=null?`<div class="fd-save">${L.bestPens(best,penBorder(f.id))}</div>`:''}
       ${rk&&CASES[f.id].CURIO?`<div class="fd-save fd-curio ${curioFound(f.id)?'on':''}">${L.curioLine(curioFound(f.id)?CASES[f.id].CURIO.name:null)}</div>`:''}
       <div class="fd-acts"></div>
       ${d?`<div class="fd-note">${L.restartNote}</div>`:''}`;
