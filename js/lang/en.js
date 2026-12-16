@@ -67,7 +67,7 @@ const L={
   actContinue:'Continue', actRestart:'Start over', actReplay:'Investigate again', actStart:'Begin investigation', actReview:'View case board',
   lockedTitle:'— Coming Soon —', lockedLead:'This case file cannot be opened yet.',
   sealedTitle:'— Sealed —', sealedLead:no=>`Solve ${no} to open this case file.`,
-  statusLabel:'Status: ', lastSave:'Last save: ',
+  lastSave:'Last save: ',
   restartNote:'* Choosing “Start over” will overwrite your save',
   saveEv:(n,t)=>`Evidence ${n}/${t}`,
   hintList:'↑↓ Select · Space / Enter Confirm · Esc Title',

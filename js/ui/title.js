@@ -108,7 +108,6 @@ function renderFiles(){
       <div class="fd-no">${f.no}</div><h2>${f.title}</h2>
       <p class="fd-lead">${f.lead}</p>
       ${f.curio?cgrid():''}
-      <div class="fd-stat">${L.statusLabel}<b>${FSTATUS[st]}</b></div>
       ${d?`<div class="fd-save">${L.lastSave}${saveSummary(f,d)}</div>`:''}
       ${rk&&CASES[f.id].CURIO?`<div class="fd-save fd-curio ${curioFound(f.id)?'on':''}">${L.curioLine(curioFound(f.id)?CASES[f.id].CURIO.name:null)}</div>`:''}
       <div class="fd-acts"></div>
