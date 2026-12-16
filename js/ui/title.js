@@ -110,8 +110,7 @@ function renderFiles(){
       ${f.curio?cgrid():''}
       ${d?`<div class="fd-save">${L.lastSave}${saveSummary(f,d)}</div>`:''}
       ${rk&&CASES[f.id].CURIO?`<div class="fd-save fd-curio ${curioFound(f.id)?'on':''}">${L.curioLine(curioFound(f.id)?CASES[f.id].CURIO.name:null)}</div>`:''}
-      <div class="fd-acts"></div>
-      ${d?`<div class="fd-note">${L.restartNote}</div>`:''}`;
+      <div class="fd-acts"></div>`;
     // 判が紙に当たる瞬間（css の stampFirst：0.6秒待って 0.55秒の 60% の時点）に、音と揺れを合わせる
     if(slam){
       el.classList.add('stamping');   // 大きく降ってくる判で、スクロールバーが出ないように

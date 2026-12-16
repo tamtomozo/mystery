@@ -68,7 +68,6 @@ const L={
   lockedTitle:'— Coming Soon —', lockedLead:'This case file cannot be opened yet.',
   sealedTitle:'— Sealed —', sealedLead:no=>`Solve ${no} to open this case file.`,
   lastSave:'Last save: ',
-  restartNote:'* Choosing “Start over” will overwrite your save',
   saveEv:(n,t)=>`Evidence ${n}/${t}`,
   hintList:'↑↓ Select · Space / Enter Confirm · Esc Title',
   hintAct:'←→ Select · Space / Enter Confirm · Esc Back',

@@ -60,7 +60,6 @@ const L={
   lockedTitle:'― 準備中 ―', lockedLead:'この事件ファイルは、まだ開くことができない。',
   sealedTitle:'― 未開封 ―', sealedLead:no=>`${no} の事件を解決すると、この事件ファイルを開くことができる。`,
   lastSave:'前回の記録：',
-  restartNote:'※「はじめから」を選ぶと、記録は上書きされます',
   saveEv:(n,t)=>`物証 ${n}/${t}`,
   hintList:'↑↓ 選ぶ ・ Space / Enter 決定 ・ Esc タイトルへ',
   hintAct:'←→ 選ぶ ・ Space / Enter 決定 ・ Esc もどる',

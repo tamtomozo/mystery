@@ -115,7 +115,6 @@
 .fd-acts{display:flex;flex-wrap:wrap;gap:1.4cqw;margin-top:1.6em}
 .fd-acts .btn{font-size:clamp(12px,2.2cqw,17px);padding:.45em 1.6em;letter-spacing:.15em}
 .fd-acts .btn.cur{background:rgba(214,176,97,.2);box-shadow:0 0 0 2px rgba(214,176,97,.45)}
-.fd-note{margin-top:.9em;font-size:clamp(9px,1.5cqw,12px);color:var(--muted)}
 .fstamp{position:absolute;top:2cqw;right:2.4cqw;border:3px solid var(--red);color:var(--red);font-weight:900;
   padding:.05em .55em;transform:rotate(-12deg);font-size:clamp(14px,3cqw,24px);letter-spacing:.25em;opacity:.85;pointer-events:none}
 .fstamp.gold{border-color:var(--gold);color:var(--gold);opacity:.95}
@@ -152,7 +151,7 @@
   .fcard .badge{display:none}
   #fdetail{padding:1.8cqw 2.6cqw}
   #fdetail h2{font-size:17px;margin-bottom:.3em}
-  .fd-lead,.fd-note{display:none}
+  .fd-lead{display:none}
   .fd-acts{margin-top:.6em}
   .fd-acts .btn{font-size:13px}
   .fstamp{font-size:13px;border-width:2px}
@@ -207,7 +206,7 @@
 
 /* 縦持ち：FILE選択は縦に余裕があるので、狭い画面で省いていた概要も出す */
 @media (orientation:portrait){
-  .fd-lead,.fd-note{display:block}
+  .fd-lead{display:block}
 }
 
 /* 番号錠のダイヤル（FILE.06 の非常口。js/ui/dial.js） */
