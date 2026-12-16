@@ -29,10 +29,9 @@ const L={
     const LOOK=['調べる・話す','Space / Enter　・　対象をタップ'];
     const NEXT=['会話を進める','Space / Enter　・　クリック'];
     const BOARD=['捜査ボード','画面右上のボタン'];
-    const GLOW='光っている場所は、まだ調べていない手がかり。';
     return {
-      basic:['現場を調べる',[MOVE,LOOK,NEXT],GLOW],
-      all:['操作方法',[MOVE,LOOK,NEXT,BOARD,['推理の検証','捜査ボードで「主張」→「物証」を選んで「突き合わせる」']],GLOW],
+      basic:['現場を調べる',[MOVE,LOOK,NEXT]],
+      all:['操作方法',[MOVE,LOOK,NEXT,BOARD,['推理の検証','捜査ボードで「主張」→「物証」を選んで「突き合わせる」']]],
       board:['推理を検証する ― 捜査ボード',[
         ['開く','画面右上の「捜査ボード」'],
         ['①','推理の「主張」をひとつ選ぶ'],

@@ -37,10 +37,9 @@ const L={
     const LOOK=['Examine / Talk','Space / Enter · Tap the target'];
     const NEXT=['Advance text','Space / Enter · Click'];
     const BOARD=['Case Board','Button at top right'];
-    const GLOW='Sparkling spots are clues you haven’t examined yet.';
     return {
-      basic:['Investigate the Scene',[MOVE,LOOK,NEXT],GLOW],
-      all:['Controls',[MOVE,LOOK,NEXT,BOARD,['Test a deduction','On the Case Board, pick a Claim → a piece of Evidence → “Cross-check”']],GLOW],
+      basic:['Investigate the Scene',[MOVE,LOOK,NEXT]],
+      all:['Controls',[MOVE,LOOK,NEXT,BOARD,['Test a deduction','On the Case Board, pick a Claim → a piece of Evidence → “Cross-check”']]],
       board:['Testing Deductions — The Case Board',[
         ['Open','“Case Board” at top right'],
         ['1','Pick one Claim in the deduction'],
