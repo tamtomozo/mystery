@@ -172,7 +172,8 @@
 
 /* ---------- プロローグ（js/ui/prologue.js） ----------
    プリヘッド → キャッチコピー → デッキコピー → リード の順に、一段ずつ浮かびあがる */
-#prologue{overflow:auto;cursor:pointer;scrollbar-width:thin;scrollbar-color:rgba(168,134,90,.5) transparent;background:radial-gradient(ellipse at center,rgba(16,13,10,.975),rgba(3,3,5,.995));animation:shadeIn .4s ease-out}
+/* 暗転の中で開くので、フェードインはしない（フェードインすると、明ける途中で裏の地図が透けて見える） */
+#prologue{overflow:auto;cursor:pointer;scrollbar-width:thin;scrollbar-color:rgba(168,134,90,.5) transparent;background:radial-gradient(ellipse at center,rgba(16,13,10,.975),rgba(3,3,5,.995))}
 .pinner{width:min(88%,640px);margin:auto;padding:5cqw 0 6cqw}
 .pinner>*{opacity:0;transform:translateY(10px);transition:opacity 1s ease-out,transform 1s ease-out}
 .pinner>.on{opacity:1;transform:none}
