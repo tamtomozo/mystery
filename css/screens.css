@@ -32,7 +32,7 @@
 .c-head h1{font-size:clamp(26px,6.6cqw,54px);letter-spacing:.3em;padding-left:.3em;margin:.2em 0 .3em;color:#f1e8d6;
   text-shadow:0 0 30px rgba(214,176,97,.3),0 2px 0 rgba(0,0,0,.6)}
 .c-sub{color:#b9ad97;letter-spacing:.5em;padding-left:.5em;font-size:clamp(10px,1.8cqw,14px)}
-/* 見出し（登場人物／開発スタッフ）：上下に罫 */
+/* 見出し（登場人物／開発）：上下に罫 */
 .c-sec{display:inline-block;margin-top:26cqw;color:var(--gold);font-size:clamp(12px,2.3cqw,18px);letter-spacing:.5em;padding:.35em 1.2em .35em 1.7em;
   border-top:1px solid rgba(168,134,90,.6);border-bottom:1px solid rgba(168,134,90,.6)}
 .c-file{margin-top:13cqw}
@@ -44,10 +44,9 @@
 .c-row dt{text-align:right;color:var(--muted);font-size:clamp(10px,1.8cqw,14px);letter-spacing:.08em}
 .c-row dd{margin:0;text-align:left;color:var(--text);font-size:clamp(13px,2.5cqw,19px);letter-spacing:.12em}
 .c-police{margin-top:16cqw}
-/* 開発スタッフ：役（小さく）の下に名前。名前は英字なので字間を空けない */
-.c-staff{margin-top:3cqw}
-.c-role{margin-top:5cqw;color:var(--muted);font-size:clamp(10px,1.8cqw,14px);letter-spacing:.3em;padding-left:.3em}
-.c-name{margin-top:.15em;color:#f1e8d6;font-size:clamp(18px,3.8cqw,30px);letter-spacing:.02em;text-shadow:0 0 22px rgba(214,176,97,.25)}
+/* 開発：名前だけを縦に並べる。名前は英字なので字間を空けない */
+.c-staff{margin-top:8cqw}
+.c-name{line-height:1.9;color:#f1e8d6;font-size:clamp(18px,3.8cqw,30px);letter-spacing:.02em;text-shadow:0 0 22px rgba(214,176,97,.25)}
 .c-thanks{margin-top:44cqw;color:#f1e8d6;font-size:clamp(17px,3.8cqw,30px);letter-spacing:.24em;padding-left:.24em;
   text-shadow:0 0 26px rgba(214,176,97,.35),0 2px 0 rgba(0,0,0,.6)}
 .c-back{position:absolute;left:0;right:0;bottom:7%;color:var(--gold);font-size:clamp(11px,1.9cqw,14px);letter-spacing:.15em;opacity:0;transition:opacity 1s ease-out 1s}

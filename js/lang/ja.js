@@ -183,13 +183,13 @@ const L={
     seg:(m,min)=>`${m}m・${min}分`,
     miss:['……この証言は、ほかの証言とつじつまが合っている。','ここは、おかしなところはない。','この証言は、つながっている。ほかを探そう。']},
 
-  /* スタッフクレジット（js/ui/credits.js）。cast は FILE ごとの登場人物 [役, 名前]。解決した FILE の分だけ流す。police・staff も [役, 名前] */
+  /* スタッフクレジット（js/ui/credits.js）。cast は FILE ごとの登場人物 [役, 名前]。解決した FILE の分だけ流す。police も [役, 名前]。staff は名前だけ（縦に並べる） */
   credits:{
-    head:'STAFF CREDITS', castHead:'登場人物', staffHead:'開発スタッフ',
+    head:'STAFF CREDITS', castHead:'登場人物', staffHead:'開発',
     // 警察側の人物は、FILE ごとではなく、すべての FILE のあとにまとめて出す
     policeHead:'県警本部',
     police:[['捜査一課 警部','大河内'],['捜査一課 刑事','滝沢'],['鑑識','森'],['巡査','野口'],['新人刑事','あなた']],
-    staff:[['企画','tomozo'],['プログラム','tomozo'],['デザイン','tomozo'],['サウンド','tomozo'],['協力','Claude']],
+    staff:['tomozo','Claude'],
     thanks:'遊んでくれて、ありがとう。',
     back:'クリック / Space で タイトルへ',
     cast:{

@@ -197,7 +197,7 @@ const L={
     // The police roll once, after all the FILEs (not in each FILE's list)
     policeHead:'Prefectural Police',
     police:[['Inspector, Major Crimes','Okochi'],['Detective, Major Crimes','Takizawa'],['Forensics','Mori'],['Officer','Noguchi'],['Rookie Detective','You']],
-    staff:[['Planning','tomozo'],['Programming','tomozo'],['Design','tomozo'],['Sound','tomozo'],['Special Thanks','Claude']],
+    staff:['tomozo','Claude'],
     thanks:'Thank you for playing.',
     back:'Click / Space to return to the title',
     cast:{

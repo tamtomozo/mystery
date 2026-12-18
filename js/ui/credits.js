@@ -2,7 +2,7 @@
 'use strict';
 
 /* =========================================================
-   解決した FILE の登場人物（L.credits.cast）→ 警察側の人物（L.credits.police）→ 開発スタッフ →「遊んでくれて ありがとう」
+   解決した FILE の登場人物（L.credits.cast）→ 警察側の人物（L.credits.police）→ 開発 →「遊んでくれて ありがとう」
    の順に、下から上へ流す。最後の一言が画面の真ん中に来たら止まる。
      クリック / Space を押している間 … 早送り
      スキップ                       … 最後の一言まで飛ばす
@@ -26,7 +26,7 @@ function creditsHtml(){
       ${files}
       <section class="c-file c-police"><h2>${C.policeHead}</h2><dl>${rows(C.police)}</dl></section>
       <div class="c-sec">${C.staffHead}</div>
-      <section class="c-staff">${C.staff.map(([role,name])=>`<div class="c-role">${role}</div><div class="c-name">${name}</div>`).join('')}</section>
+      <section class="c-staff">${C.staff.map(name=>`<div class="c-name">${name}</div>`).join('')}</section>
       <div class="c-thanks">${C.thanks}</div>
     </div></div>
     <div class="c-back">${C.back}</div>`;
